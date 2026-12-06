@@ -794,15 +794,15 @@ export function AdminCollectionsContainer() {
                 story:
                   "Crafted in our Abuja Atelier with heritage textiles and modern tailoring.",
                 coverUrl:
-                  "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1200&q=85",
+                  "/images/garments/agbada-royal-alabaster.jpg",
                 coverAlt: title,
                 status: "published",
                 items: [
                   {
                     imageUrl:
-                      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1200&q=85",
+                      "/images/garments/agbada-royal-alabaster.jpg",
                     altText: title,
-                    caption: "Look 01 — Maitama Atelier",
+                    caption: "Look 01 — Abuja Atelier",
                     linkedProductId: "prod-agbada-sovereign",
                     sortOrder: 1,
                   },

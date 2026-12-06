@@ -98,7 +98,7 @@ export function buildDynamicFormZodSchema(
       }
 
       case "number": {
-        let n = z.coerce.number({ invalid_type_error: `${field.label} must be a number` });
+        let n = z.coerce.number({ error: `${field.label} must be a number` });
         if (field.min !== undefined) {
           n = n.min(field.min, `${field.label} must be at least ${field.min}`);
         }
@@ -111,7 +111,7 @@ export function buildDynamicFormZodSchema(
 
       case "measurement": {
         let valSchema = z.coerce.number({
-          invalid_type_error: `${field.label} requires a numeric measurement`,
+          error: `${field.label} requires a numeric measurement`,
         });
         if (field.min !== undefined) {
           valSchema = valSchema.min(

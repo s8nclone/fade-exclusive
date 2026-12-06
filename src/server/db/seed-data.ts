@@ -565,14 +565,14 @@ export function createInitialSeedStore() {
         {
           id: "img-p1-1",
           productId: "prod-01",
-          url: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=85",
+          url: "/images/garments/agbada-sovereign-ochre.jpg",
           altText: "Oba Sovereign Ochre Agbada Ensemble full ceremonial silhouette",
           sortOrder: 1,
         },
         {
           id: "img-p1-2",
           productId: "prod-01",
-          url: "https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?auto=format&fit=crop&w=1200&q=85",
+          url: "/images/garments/agbada-royal-alabaster.jpg",
           altText: "Close-up of geometric golden ochre chest embroidery on Oba Sovereign Agbada",
           sortOrder: 2,
         },
@@ -642,7 +642,7 @@ export function createInitialSeedStore() {
         {
           id: "img-p2-1",
           productId: "prod-02",
-          url: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=1200&q=85",
+          url: "/images/garments/modern-set-sand-tunic.jpg",
           altText: "Alabaster Heritage Senator Tunic Set in bright sunlit editorial view",
           sortOrder: 1,
         },
@@ -722,7 +722,7 @@ export function createInitialSeedStore() {
         {
           id: "img-p3-1",
           productId: "prod-03",
-          url: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1200&q=85",
+          url: "/images/garments/senator-obsidian-kaftan.jpg",
           altText: "Obsidian Noir Kaftan Lounge Set worn in leather study lounge",
           sortOrder: 1,
         },
@@ -791,7 +791,7 @@ export function createInitialSeedStore() {
         {
           id: "img-p4-1",
           productId: "prod-04",
-          url: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=85",
+          url: "/images/garments/fila-aso-oke-crown.jpg",
           altText: "Bronze and Espresso hand-woven Aso-Oke Fila cap",
           sortOrder: 1,
         },
@@ -860,7 +860,7 @@ export function createInitialSeedStore() {
         {
           id: "img-p5-1",
           productId: "prod-05",
-          url: "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=1200&q=85",
+          url: "/images/garments/occasion-emerald-jacket.jpg",
           altText: "Eko Artisanal Knit Stripe Polo worn outdoors",
           sortOrder: 1,
         },
@@ -919,7 +919,7 @@ export function createInitialSeedStore() {
         {
           id: "img-p6-1",
           productId: "prod-06",
-          url: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1200&q=85",
+          url: "/images/garments/agbada-royal-alabaster.jpg",
           altText: "Viceroy Ivory Double-Breasted Dinner Jacket",
           sortOrder: 1,
         },
@@ -970,7 +970,7 @@ export function createInitialSeedStore() {
       story:
         "African fashion does not need to imitate global luxury to participate in it. Our 2026 Signature Edit draws from Nigerian visual culture — translating the Agbada, the Modern Senator Set, and the hand-woven Fila into silhouettes, materials, and experiences built for the contemporary luxury customer.",
       coverUrl:
-        "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=85",
+        "/images/garments/agbada-sovereign-ochre.jpg",
       coverAlt: "Fadé Exclusives 2026 Signature Edit Lookbook Cover",
       status: "published",
       sortOrder: 1,
@@ -979,7 +979,7 @@ export function createInitialSeedStore() {
           id: "ci-01",
           collectionId: "col-01",
           imageUrl:
-            "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=85",
+            "/images/garments/agbada-sovereign-ochre.jpg",
           altText: "Look 01 — The Agbada Silhouette in Golden Ochre",
           caption: "01 — SILHOUETTE: Distinctive proportions and occasion-led construction.",
           linkedProductId: "prod-01",
@@ -989,7 +989,7 @@ export function createInitialSeedStore() {
           id: "ci-02",
           collectionId: "col-01",
           imageUrl:
-            "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=1200&q=85",
+            "/images/garments/modern-set-sand-tunic.jpg",
           altText: "Look 02 — The Alabaster Modern Set",
           caption: "02 — MATERIAL: Premium textiles selected for texture, movement and visual presence.",
           linkedProductId: "prod-02",
@@ -999,7 +999,7 @@ export function createInitialSeedStore() {
           id: "ci-03",
           collectionId: "col-01",
           imageUrl:
-            "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1200&q=85",
+            "/images/garments/senator-obsidian-kaftan.jpg",
           altText: "Look 03 — Obsidian Noir Kaftan",
           caption: "03 — DETAIL: Hand-finished elements that create recognition and elevate the overall look.",
           linkedProductId: "prod-03",
@@ -1017,7 +1017,7 @@ export function createInitialSeedStore() {
       story:
         "High-value occasionwear crafted for landmark weddings, royal installations, and black-tie cultural galas across Abuja, London, and the global diaspora.",
       coverUrl:
-        "https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?auto=format&fit=crop&w=1200&q=85",
+        "/images/garments/agbada-royal-alabaster.jpg",
       coverAlt: "Ceremonial Heritage Collection Cover",
       status: "published",
       sortOrder: 2,
@@ -1026,7 +1026,7 @@ export function createInitialSeedStore() {
           id: "ci-04",
           collectionId: "col-02",
           imageUrl:
-            "https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?auto=format&fit=crop&w=1200&q=85",
+            "/images/garments/agbada-royal-alabaster.jpg",
           altText: "Hand-guided geometric embroidery detail",
           caption: "THE DETAIL: Multi-stage artisanal embroidery finished in our Abuja studio.",
           linkedProductId: "prod-01",
@@ -1036,7 +1036,7 @@ export function createInitialSeedStore() {
           id: "ci-05",
           collectionId: "col-02",
           imageUrl:
-            "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1200&q=85",
+            "/images/garments/agbada-royal-alabaster.jpg",
           altText: "Viceroy Ivory Double-Breasted Dinner Jacket",
           caption: "BLACK-TIE OCCASION: Savile-grade tailoring meets African luxury sensibility.",
           linkedProductId: "prod-06",
@@ -1054,7 +1054,7 @@ export function createInitialSeedStore() {
       story:
         "Breathable open-weave cotton knits and architectural short-sleeve sets tailored for warm-weather sophistication.",
       coverUrl:
-        "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=1200&q=85",
+        "/images/garments/occasion-emerald-jacket.jpg",
       coverAlt: "Contemporary Resort Collection Cover",
       status: "published",
       sortOrder: 3,
@@ -1063,7 +1063,7 @@ export function createInitialSeedStore() {
           id: "ci-06",
           collectionId: "col-03",
           imageUrl:
-            "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=1200&q=85",
+            "/images/garments/occasion-emerald-jacket.jpg",
           altText: "Eko Artisanal Knit Stripe Polo",
           caption: "COMMUNITY PROOF: Worn across celebratory and resort environments.",
           linkedProductId: "prod-05",
@@ -1085,7 +1085,7 @@ export function createInitialSeedStore() {
       url: "https://fadeexclusive.com/press",
       publishedDate: "2026-10-14",
       coverUrl:
-        "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=80",
+        "/images/garments/agbada-sovereign-ochre.jpg",
       coverAlt: "Vogue Business feature on Fadé Exclusive",
       isFeatured: true,
       sortOrder: 1,
@@ -1099,7 +1099,7 @@ export function createInitialSeedStore() {
       url: "https://fadeexclusive.com/press",
       publishedDate: "2026-09-02",
       coverUrl:
-        "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=900&q=80",
+        "/images/garments/modern-set-sand-tunic.jpg",
       coverAlt: "GQ Style feature on Fadé Atelier",
       isFeatured: true,
       sortOrder: 2,
@@ -1113,7 +1113,7 @@ export function createInitialSeedStore() {
       url: "https://fadeexclusive.com/press",
       publishedDate: "2026-07-19",
       coverUrl:
-        "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=80",
+        "/images/garments/senator-obsidian-kaftan.jpg",
       coverAlt: "Arise Fashion Journal feature",
       isFeatured: false,
       sortOrder: 3,
@@ -1628,7 +1628,7 @@ export function createInitialSeedStore() {
       customerEmail: "chukwudi@example.com",
       customerPhone: "+2348031234567",
       deliveryAddress: {
-        line1: "Plot 1042, Ademola Adetokunbo Crescent, Maitama",
+        line1: "Abuja, Nigeria",
         city: "Abuja",
         state: "FCT",
         postalCode: "900271",
@@ -1673,7 +1673,7 @@ export function createInitialSeedStore() {
           leadTimeDays: null,
           depositPercent: null,
           imageUrl:
-            "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=1200&q=85",
+            "/images/garments/modern-set-sand-tunic.jpg",
         },
       ],
       discounts: [
@@ -1768,7 +1768,7 @@ export function createInitialSeedStore() {
           leadTimeDays: 14,
           depositPercent: 50,
           imageUrl:
-            "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=85",
+            "/images/garments/agbada-sovereign-ochre.jpg",
         },
       ],
       discounts: [
@@ -1875,7 +1875,7 @@ export function createInitialSeedStore() {
       depositMinor: 47500000, // NGN 475,000 (50% deposit)
       currency: "NGN",
       estimatedCompletion: "2026-12-05",
-      adminNotes: "Includes custom Aso-Oke weaving and 2 fitting sessions at our Maitama, Abuja studio.",
+      adminNotes: "Includes custom Aso-Oke weaving and 2 fitting sessions at our Abuja, Nigeria studio.",
       convertedOrderId: null,
       formVersionSnapshot: forms[1]?.fields ?? [],
       createdAt: now,
@@ -1915,7 +1915,7 @@ export function createInitialSeedStore() {
     tagline: "African luxury. Contemporary expression.",
     contactEmail: "atelier@fadeexclusive.com",
     whatsappNumber: "+2348090001234", // TODO(owner): Replace with official atelier WhatsApp number
-    address: "Plot 1042, Ademola Adetokunbo Crescent, Maitama, Abuja, Nigeria",
+    address: "Abuja, Nigeria",
     currency: "NGN",
     defaultPhoneCountry: "NG",
     paymentWindowHours: 48,
@@ -1948,7 +1948,7 @@ export function createInitialSeedStore() {
       },
       {
         id: "ship-pickup",
-        name: "Maitama Atelier Pickup (Abuja — By Appointment)",
+        name: "Abuja Atelier Pickup (By Appointment)",
         feeMinor: 0,
         eta: "Ready upon atelier notification",
         isActive: true,
@@ -1976,7 +1976,7 @@ export function createInitialSeedStore() {
       subtitle: "Domestic Abuja white-glove delivery and worldwide DHL Express courier.",
       bodyMarkdown: [
         "### Ready-to-Wear Dispatch",
-        "Ready-to-wear pieces in stock are inspected, steam-pressed, and dispatched from our Maitama, Abuja atelier within **1–2 business days** of payment confirmation.",
+        "Ready-to-wear pieces in stock are inspected, steam-pressed, and dispatched from our Abuja, Nigeria atelier within **1–2 business days** of payment confirmation.",
         "",
         "### Made-to-Order & Bespoke Lead Times",
         "Made-to-order pieces are crafted individually to your selected size or bespoke measurements. Standard production lead times range from **10 to 18 days** as displayed on each product page.",

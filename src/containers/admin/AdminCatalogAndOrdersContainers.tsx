@@ -442,7 +442,7 @@ export function AdminProductsContainer() {
   );
   const [newCategoryId, setNewCategoryId] = React.useState("cat-modern-set");
   const [newDesc, setNewDesc] = React.useState(
-    "Hand-finished in our Maitama, Abuja Atelier from heavyweight luxury textiles.",
+    "Hand-finished in our Abuja, Nigeria Atelier from heavyweight luxury textiles.",
   );
 
   const products = React.useMemo(() => data?.items ?? [], [data?.items]);
@@ -686,7 +686,7 @@ export function AdminProductsContainer() {
                 seoDescription: newDesc,
                 images: [
                   {
-                    url: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1200&q=85",
+                    url: "/images/garments/agbada-royal-alabaster.jpg",
                     altText: newName,
                     sortOrder: 1,
                   },

@@ -70,8 +70,9 @@ export function handleRouteError(err: unknown): NextResponse<ApiErrorResponse> {
   }
   if (err instanceof ZodError) {
     const fieldErrors: Record<string, string[]> = {};
-    for (const [key, value] of Object.entries(err.flatten().fieldErrors)) {
-      if (value) fieldErrors[key] = value;
+    for (const issue of err.issues) {
+      const key = issue.path.length > 0 ? issue.path.join(".") : "_form";
+      fieldErrors[key] = [...(fieldErrors[key] ?? []), issue.message];
     }
     return jsonError(400, "VALIDATION_ERROR", "Please check the highlighted form fields.", fieldErrors);
   }

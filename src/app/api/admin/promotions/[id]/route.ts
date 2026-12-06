@@ -61,7 +61,7 @@ export async function PATCH(
       afterJson: promo,
     });
 
-    revalidateTag("products");
+    revalidateTag("products", { expire: 0 });
     revalidatePath("/shop");
     revalidatePath("/");
 

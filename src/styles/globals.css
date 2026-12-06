@@ -30,9 +30,10 @@
   --banner-btn-bg: #9e7344;
   --banner-btn-fg: #faf8f4;
 
-  --radius-sm: 0px;
-  --radius-md: 2px;
-  --radius-lg: 4px;
+  --radius-sm: 8px;
+  --radius-md: 8px;
+  --radius-lg: 8px;
+  --radius-ui: 8px;
 }
 
 @theme inline {
@@ -105,6 +106,29 @@ body {
 }
 .scrollbar-none::-webkit-scrollbar {
   display: none;
+}
+
+/* Soft section-to-section tonal transitions */
+.section-fade-obsidian-to-bg {
+  background: linear-gradient(180deg, #161412 0%, #2d2823 28%, #9b9284 68%, #f4f1ea 100%);
+}
+.section-fade-bg-to-surface {
+  background: linear-gradient(180deg, #f4f1ea 0%, #eae4d8 100%);
+}
+.section-fade-surface-to-bg {
+  background: linear-gradient(180deg, #eae4d8 0%, #f4f1ea 100%);
+}
+.section-fade-bg-to-obsidian {
+  background: linear-gradient(180deg, #f4f1ea 0%, #9b9284 35%, #2d2823 72%, #161412 100%);
+}
+.section-fade-surface-to-obsidian {
+  background: linear-gradient(180deg, #eae4d8 0%, #938a7c 35%, #2d2823 72%, #161412 100%);
+}
+
+/* Soft radial vignette mask so ancestral heritage artifacts melt seamlessly into backdrops */
+.heritage-artifact-mask {
+  -webkit-mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 42%, transparent 96%);
+  mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 42%, transparent 96%);
 }
 
 @media (prefers-reduced-motion: reduce) {

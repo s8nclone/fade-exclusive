@@ -3,9 +3,11 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, ShoppingBag } from "lucide-react";
+import { ArrowUp, Menu, ShoppingBag } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
 import { Logo } from "@/components/atoms/Logo";
 import { SheetDrawer } from "@/components/ui/sheet";
+import { LUXURY_EASE } from "@/components/motion/EditorialMotion";
 import { cn } from "@/lib/utils";
 
 export interface StorefrontShellProps {
@@ -22,16 +24,17 @@ export interface StorefrontShellProps {
 const NAV_LINKS = [
   { href: "/shop", label: "Shop" },
   { href: "/collections", label: "Lookbooks" },
-  { href: "/about", label: "Portfolio & Story" },
+  { href: "/services", label: "Services" },
+  { href: "/about", label: "Atelier" },
   { href: "/custom-fit", label: "Custom Fit" },
-  { href: "/press", label: "Press" },
   { href: "/order-lookup", label: "Track Order" },
 ] as const;
 
 const FOOTER_HOUSE_LINKS = [
   { href: "/about", label: "Brand & Growth Portfolio 2026" },
+  { href: "/services", label: "Atelier Services & Bespoke" },
   { href: "/collections", label: "Lookbooks & Archive" },
-  { href: "/custom-fit", label: "Custom Fit & Bespoke" },
+  { href: "/custom-fit", label: "Custom Fit & Measurements" },
   { href: "/press", label: "Press & Editorials" },
 ] as const;
 
@@ -71,6 +74,16 @@ export function StorefrontShell({
   const pathname = usePathname();
   const activePath = currentPath ?? pathname ?? "";
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
+  const [isScrolled, setIsScrolled] = React.useState(false);
+
+  React.useEffect(() => {
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 48);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const isCustomFitActive = isNavLinkActive("/custom-fit", activePath);
 
@@ -95,14 +108,26 @@ export function StorefrontShell({
         </div>
       )}
 
-      <header className="sticky top-0 z-40 border-b border-border bg-background">
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <header
+        className={cn(
+          "sticky top-0 z-40 transition-all duration-300",
+          isScrolled ? "px-3 pt-2.5 sm:px-6" : "border-b border-border bg-background",
+        )}
+      >
+        <div
+          className={cn(
+            "mx-auto flex items-center justify-between transition-all duration-300",
+            isScrolled
+              ? "h-16 max-w-6xl rounded-lg border border-border/90 bg-surface-elevated/95 px-4 shadow-md backdrop-blur-md sm:px-6"
+              : "h-20 max-w-7xl px-4 sm:px-6 lg:px-8",
+          )}
+        >
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open navigation menu"
-              className="inline-flex h-11 w-11 items-center justify-center border border-border text-foreground lg:hidden cursor-pointer"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-border text-foreground transition-colors hover:border-accent lg:hidden cursor-pointer"
             >
               <Menu className="h-5 w-5" />
             </button>
@@ -117,7 +142,7 @@ export function StorefrontShell({
 
           <nav
             aria-label="Primary storefront navigation"
-            className="hidden h-full lg:flex lg:items-center lg:gap-8"
+            className="hidden h-full lg:flex lg:items-center lg:gap-7"
           >
             {NAV_LINKS.map((item) => {
               const isActive = isNavLinkActive(item.href, activePath);
@@ -139,12 +164,12 @@ export function StorefrontShell({
             })}
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             <Link
               href="/custom-fit"
               aria-current={isCustomFitActive ? "page" : undefined}
               className={cn(
-                "hidden sm:inline-flex min-h-[40px] items-center border px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] transition-colors",
+                "hidden sm:inline-flex min-h-[40px] items-center rounded-lg border px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] transition-all duration-200 active:scale-[0.98]",
                 isCustomFitActive
                   ? "border-accent bg-accent text-accent-foreground"
                   : "border-foreground/30 text-foreground hover:border-accent hover:bg-surface",
@@ -159,7 +184,7 @@ export function StorefrontShell({
               data-testid="open-cart-button"
               aria-label={`Open shopping bag (${cartCount} items)`}
               className={cn(
-                "relative inline-flex h-11 items-center gap-2 border px-3.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors cursor-pointer",
+                "relative inline-flex h-11 items-center gap-2 rounded-lg border px-3.5 text-xs font-semibold uppercase tracking-[0.14em] transition-all duration-200 active:scale-[0.98] cursor-pointer",
                 isNavLinkActive("/cart", activePath) ||
                   isNavLinkActive("/checkout", activePath)
                   ? "border-accent bg-surface text-accent"
@@ -171,7 +196,7 @@ export function StorefrontShell({
               <span
                 data-testid="cart-badge-count"
                 className={cn(
-                  "inline-flex h-5 min-w-[20px] items-center justify-center px-1 text-[10px] font-bold",
+                  "inline-flex h-5 min-w-[20px] items-center justify-center rounded-md px-1 text-[10px] font-bold",
                   cartCount > 0
                     ? "bg-accent text-accent-foreground"
                     : "bg-muted text-muted-foreground",
@@ -257,7 +282,7 @@ export function StorefrontShell({
               </Link>
               <p className="text-xs leading-relaxed text-obsidian-foreground/75">
                 African luxury. Contemporary expression. Ready-to-wear, made-to-order,
-                and bespoke occasionwear tailored in our Maitama, Abuja atelier.
+                and bespoke occasionwear tailored in our Abuja, Nigeria atelier.
               </p>
             </div>
 
@@ -372,6 +397,23 @@ export function StorefrontShell({
           </div>
         </div>
       </footer>
+
+      <AnimatePresence>
+        {isScrolled && (
+          <motion.button
+            type="button"
+            initial={{ opacity: 0, y: 16, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 16, scale: 0.9 }}
+            transition={{ duration: 0.25, ease: LUXURY_EASE }}
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            aria-label="Scroll back to top"
+            className="fixed bottom-6 right-6 z-40 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg border border-accent/40 bg-obsidian text-accent shadow-lg transition-colors hover:bg-accent hover:text-accent-foreground"
+          >
+            <ArrowUp className="h-4 w-4" />
+          </motion.button>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

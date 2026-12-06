@@ -119,7 +119,7 @@ export function ProductCard({
       onMouseEnter={() => onPrefetch?.(slug)}
       onTouchStart={() => onPrefetch?.(slug)}
       className={cn(
-        "group relative flex flex-col border border-border bg-surface-elevated transition-colors hover:border-foreground/50",
+        "group relative flex flex-col overflow-hidden rounded-lg border border-border bg-surface-elevated transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-md",
         className,
       )}
     >
@@ -158,10 +158,10 @@ export function ProductCard({
             }
             aria-pressed={isFavorited}
             className={cn(
-              "absolute right-3 top-3 z-10 inline-flex h-9 w-9 cursor-pointer items-center justify-center border transition-colors",
+              "absolute right-3 top-3 z-10 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border transition-all duration-200 active:scale-95",
               isFavorited
                 ? "border-accent bg-accent text-accent-foreground"
-                : "border-border bg-surface-elevated text-foreground hover:border-accent hover:text-accent",
+                : "border-border bg-surface-elevated/95 text-foreground hover:border-accent hover:text-accent",
             )}
           >
             <Heart
@@ -220,7 +220,7 @@ export function ProductCard({
                     }}
                     aria-label={`Select size ${v.label} for ${name}`}
                     className={cn(
-                      "min-h-[26px] min-w-[28px] cursor-pointer border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider transition-colors",
+                      "min-h-[26px] min-w-[28px] cursor-pointer rounded-lg border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider transition-colors",
                       isVarOut &&
                         "cursor-not-allowed line-through opacity-40",
                       isSelected
@@ -263,7 +263,7 @@ export function ProductCard({
             <Link
               href={`/shop/${slug}`}
               className={cn(
-                "inline-flex min-h-[38px] items-center justify-center gap-1.5 border border-foreground/35 bg-surface px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-foreground transition-colors hover:border-accent hover:bg-accent hover:text-accent-foreground",
+                "inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border border-foreground/35 bg-surface px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-foreground transition-all duration-200 hover:border-accent hover:bg-accent hover:text-accent-foreground active:scale-[0.98]",
                 !onQuickAdd && "col-span-2",
               )}
             >
@@ -281,7 +281,7 @@ export function ProductCardSkeleton({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "flex flex-col border border-border bg-surface-elevated",
+        "flex flex-col overflow-hidden rounded-lg border border-border bg-surface-elevated",
         className,
       )}
     >

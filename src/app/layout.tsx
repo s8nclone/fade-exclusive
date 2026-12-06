@@ -1,6 +1,22 @@
 import type { Metadata } from "next";
+import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import "@/styles/globals.css";
 import { AppProviders } from "@/containers/providers/AppProviders";
+
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-cormorant",
+  display: "swap",
+});
+
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-plus-jakarta",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -11,7 +27,7 @@ export const metadata: Metadata = {
     template: "%s | Fadé Exclusives",
   },
   description:
-    "Fadé Exclusives creates fashion at the intersection of African identity, contemporary design and modern luxury. Hand-crafted Agbadas, Senator Sets, Kaftans, and Bespoke Custom Fit from our Maitama, Abuja Atelier.",
+    "Fadé Exclusives creates fashion at the intersection of African identity, contemporary design and modern luxury. Hand-crafted Agbadas, Senator Sets, Kaftans, and Bespoke Custom Fit from our Abuja, Nigeria Atelier.",
   icons: {
     icon: [
       { url: "/brand/favicon.svg", type: "image/svg+xml" },
@@ -43,7 +59,7 @@ export default function RootLayout({
     logo: `${process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"}/brand/logo-full.jpg`,
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Plot 1042, Ademola Adetokunbo Crescent, Maitama",
+      streetAddress: "Abuja, Nigeria",
       addressLocality: "Abuja",
       addressRegion: "FCT",
       addressCountry: "NG",
@@ -51,7 +67,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en">
+    <html lang="en" className={`${cormorant.variable} ${plusJakarta.variable}`}>
       <head>
         <script
           type="application/ld+json"

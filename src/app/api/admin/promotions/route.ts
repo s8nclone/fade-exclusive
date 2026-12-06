@@ -93,7 +93,7 @@ export async function POST(request: Request) {
       });
     }
 
-    revalidateTag("products");
+    revalidateTag("products", { expire: 0 });
     revalidatePath("/shop");
     revalidatePath("/");
 

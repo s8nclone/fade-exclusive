@@ -30,6 +30,14 @@ import { StatusBadge } from "@/components/atoms/StatusBadge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
+import {
+  EditorialReveal,
+  StaggerContainer,
+  StaggerItem,
+} from "@/components/motion/EditorialMotion";
+import { GsapCounter } from "@/components/motion/GsapScrollEffects";
+import { AtelierFabricCanvas } from "@/components/motion/AtelierFabricCanvas";
+import { AfricanHeritageBackdrop } from "@/components/motion/AfricanHeritageBackdrop";
 
 export function AdminProtectedWrapper({
   adminSlug,
@@ -100,8 +108,10 @@ export function AdminLoginContainer({ adminSlug }: { adminSlug: string }) {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-obsidian px-4 py-12 text-obsidian-foreground">
-      <div className="w-full max-w-md border border-obsidian-foreground/20 bg-surface p-8 text-foreground sm:p-10 space-y-6">
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-obsidian px-4 py-12 text-obsidian-foreground">
+      <AtelierFabricCanvas intensity={0.24} />
+      <AfricanHeritageBackdrop variant="royal-benin" tone="dark" />
+      <EditorialReveal className="relative z-10 w-full max-w-md rounded-lg border border-obsidian-foreground/20 bg-surface p-8 text-foreground shadow-2xl sm:p-10 space-y-6">
         <div className="border-b border-border pb-6">
           <Logo variant="editorial" />
           <p className="mt-3 text-[10px] font-semibold uppercase tracking-[0.26em] text-accent">
@@ -167,7 +177,7 @@ export function AdminLoginContainer({ adminSlug }: { adminSlug: string }) {
             <code className="font-mono text-foreground">.env.local</code>.
           </p>
         )}
-      </div>
+      </EditorialReveal>
     </div>
   );
 }
@@ -179,154 +189,174 @@ export function AdminDashboardContainer({ adminSlug }: { adminSlug: string }) {
   if (isLoading || !summary) {
     return (
       <div className="space-y-6">
-        <Skeleton className="h-28 w-full" />
-        <Skeleton className="h-64 w-full" />
+        <Skeleton className="h-28 w-full rounded-lg" />
+        <Skeleton className="h-64 w-full rounded-lg" />
       </div>
     );
   }
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-6">
-        <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-accent">
-            MAITAMA, ABUJA ATELIER OPERATIONS
-          </p>
-          <h1 className="mt-1 font-serif text-3xl font-normal uppercase">
-            Executive Dashboard
-          </h1>
+      <EditorialReveal className="relative overflow-hidden rounded-lg border border-obsidian-foreground/15 bg-obsidian p-6 text-obsidian-foreground sm:p-8">
+        <AtelierFabricCanvas intensity={0.18} />
+        <AfricanHeritageBackdrop variant="atelier-admin" tone="dark" />
+        <div className="relative z-10 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-accent">
+              ABUJA, NIGERIA ATELIER OPERATIONS
+            </p>
+            <h1 className="mt-1.5 font-serif text-3xl font-light sm:text-4xl">
+              Executive <span className="italic text-accent">Dashboard</span>
+            </h1>
+          </div>
+          <div className="flex flex-wrap gap-2.5">
+            <Link
+              href={`${base}/orders`}
+              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-xs font-semibold uppercase tracking-wider text-accent-foreground transition-all duration-200 hover:opacity-90 active:scale-[0.98]"
+            >
+              <span>
+                Verify Transfers (
+                {summary.counts.awaitingPayment + summary.counts.paymentSubmitted})
+              </span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+            <Link
+              href={`${base}/products`}
+              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg border border-obsidian-foreground/30 bg-obsidian/70 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-obsidian-foreground transition-all duration-200 hover:border-accent hover:text-accent active:scale-[0.98]"
+            >
+              <Package className="h-3.5 w-3.5" />
+              <span>Manage Products</span>
+            </Link>
+          </div>
         </div>
-        <div className="flex flex-wrap gap-2">
-          <Link
-            href={`${base}/orders`}
-            className="inline-flex min-h-[40px] items-center gap-1.5 bg-primary px-4 py-2 text-xs font-semibold uppercase tracking-wider text-primary-foreground"
-          >
-            <span>
-              Verify Transfers (
-              {summary.counts.awaitingPayment + summary.counts.paymentSubmitted})
-            </span>
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
-          <Link
-            href={`${base}/products`}
-            className="inline-flex min-h-[40px] items-center gap-1.5 border border-border bg-surface-elevated px-4 py-2 text-xs font-semibold uppercase tracking-wider"
-          >
-            <Package className="h-3.5 w-3.5" />
-            <span>Manage Products</span>
-          </Link>
-        </div>
-      </div>
+      </EditorialReveal>
 
       {/* KPI GRID */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <div className="border border-border bg-surface-elevated p-5">
-          <div className="flex items-center justify-between text-xs text-muted-foreground">
-            <span className="uppercase tracking-wider">
-              Awaiting Transfer Verification
-            </span>
-            <Clock className="h-4 w-4 text-accent" />
+      <StaggerContainer className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <StaggerItem>
+          <div className="h-full rounded-lg border border-border bg-surface-elevated p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/60 hover:shadow-sm">
+            <div className="flex items-center justify-between text-xs text-muted-foreground">
+              <span className="uppercase tracking-wider">
+                Awaiting Transfer Verification
+              </span>
+              <Clock className="h-4 w-4 text-accent" />
+            </div>
+            <p className="mt-3 font-serif text-4xl font-semibold">
+              <GsapCounter
+                value={
+                  summary.counts.awaitingPayment + summary.counts.paymentSubmitted
+                }
+              />
+            </p>
+            <Link
+              href={`${base}/orders`}
+              className="mt-2 inline-block text-xs font-semibold uppercase tracking-wider text-accent underline underline-offset-4"
+            >
+              Review Pending Orders →
+            </Link>
           </div>
-          <p className="mt-3 font-serif text-4xl font-semibold">
-            {summary.counts.awaitingPayment + summary.counts.paymentSubmitted}
-          </p>
-          <Link
-            href={`${base}/orders`}
-            className="mt-2 inline-block text-xs font-semibold uppercase tracking-wider text-accent underline"
-          >
-            Review Pending Orders →
-          </Link>
-        </div>
+        </StaggerItem>
 
-        <div className="border border-border bg-surface-elevated p-5">
-          <div className="flex items-center justify-between text-xs text-muted-foreground">
-            <span className="uppercase tracking-wider">
-              Confirmed Revenue
-            </span>
-            <TrendingUp className="h-4 w-4 text-success" />
+        <StaggerItem>
+          <div className="h-full rounded-lg border border-border bg-surface-elevated p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/60 hover:shadow-sm">
+            <div className="flex items-center justify-between text-xs text-muted-foreground">
+              <span className="uppercase tracking-wider">
+                Confirmed Revenue
+              </span>
+              <TrendingUp className="h-4 w-4 text-success" />
+            </div>
+            <div className="mt-3">
+              <Price
+                amountMinor={summary.counts.totalRevenueConfirmedMinor}
+                currency={summary.currency}
+                size="lg"
+              />
+            </div>
+            <p className="mt-2 text-xs text-muted-foreground">
+              Verified bank transfers &amp; deposits
+            </p>
           </div>
-          <div className="mt-3">
-            <Price
-              amountMinor={summary.counts.totalRevenueConfirmedMinor}
-              currency={summary.currency}
-              size="lg"
-            />
-          </div>
-          <p className="mt-2 text-xs text-muted-foreground">
-            Verified bank transfers &amp; deposits
-          </p>
-        </div>
+        </StaggerItem>
 
-        <div className="border border-border bg-surface-elevated p-5">
-          <div className="flex items-center justify-between text-xs text-muted-foreground">
-            <span className="uppercase tracking-wider">
-              New Custom Fit Commissions
-            </span>
-            <Scissors className="h-4 w-4 text-accent" />
+        <StaggerItem>
+          <div className="h-full rounded-lg border border-border bg-surface-elevated p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/60 hover:shadow-sm">
+            <div className="flex items-center justify-between text-xs text-muted-foreground">
+              <span className="uppercase tracking-wider">
+                New Custom Fit Commissions
+              </span>
+              <Scissors className="h-4 w-4 text-accent" />
+            </div>
+            <p className="mt-3 font-serif text-4xl font-semibold">
+              <GsapCounter value={summary.counts.newCustomRequests} />
+            </p>
+            <Link
+              href={`${base}/submissions`}
+              className="mt-2 inline-block text-xs font-semibold uppercase tracking-wider text-accent underline underline-offset-4"
+            >
+              Quote &amp; Convert Commissions →
+            </Link>
           </div>
-          <p className="mt-3 font-serif text-4xl font-semibold">
-            {summary.counts.newCustomRequests}
-          </p>
-          <Link
-            href={`${base}/submissions`}
-            className="mt-2 inline-block text-xs font-semibold uppercase tracking-wider text-accent underline"
-          >
-            Quote &amp; Convert Commissions →
-          </Link>
-        </div>
+        </StaggerItem>
 
-        <div className="border border-border bg-surface-elevated p-5">
-          <div className="flex items-center justify-between text-xs text-muted-foreground">
-            <span className="uppercase tracking-wider">Low Stock Alerts</span>
-            <AlertTriangle className="h-4 w-4 text-warning" />
+        <StaggerItem>
+          <div className="h-full rounded-lg border border-border bg-surface-elevated p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/60 hover:shadow-sm">
+            <div className="flex items-center justify-between text-xs text-muted-foreground">
+              <span className="uppercase tracking-wider">Low Stock Alerts</span>
+              <AlertTriangle className="h-4 w-4 text-warning" />
+            </div>
+            <p className="mt-3 font-serif text-4xl font-semibold">
+              <GsapCounter value={summary.counts.lowStockVariants} />
+            </p>
+            <Link
+              href={`${base}/products`}
+              className="mt-2 inline-block text-xs font-semibold uppercase tracking-wider text-accent underline underline-offset-4"
+            >
+              Inspect Variant Inventory →
+            </Link>
           </div>
-          <p className="mt-3 font-serif text-4xl font-semibold">
-            {summary.counts.lowStockVariants}
-          </p>
-          <Link
-            href={`${base}/products`}
-            className="mt-2 inline-block text-xs font-semibold uppercase tracking-wider text-accent underline"
-          >
-            Inspect Variant Inventory →
-          </Link>
-        </div>
+        </StaggerItem>
 
-        <div className="border border-border bg-surface-elevated p-5">
-          <div className="flex items-center justify-between text-xs text-muted-foreground">
-            <span className="uppercase tracking-wider">In Production</span>
-            <Tag className="h-4 w-4 text-accent" />
+        <StaggerItem>
+          <div className="h-full rounded-lg border border-border bg-surface-elevated p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/60 hover:shadow-sm">
+            <div className="flex items-center justify-between text-xs text-muted-foreground">
+              <span className="uppercase tracking-wider">In Production</span>
+              <Tag className="h-4 w-4 text-accent" />
+            </div>
+            <p className="mt-3 font-serif text-4xl font-semibold">
+              <GsapCounter value={summary.counts.inProduction} />
+            </p>
+            <Link
+              href={`${base}/orders`}
+              className="mt-2 inline-block text-xs font-semibold uppercase tracking-wider text-accent underline underline-offset-4"
+            >
+              Track Atelier Tailoring →
+            </Link>
           </div>
-          <p className="mt-3 font-serif text-4xl font-semibold">
-            {summary.counts.inProduction}
-          </p>
-          <Link
-            href={`${base}/orders`}
-            className="mt-2 inline-block text-xs font-semibold uppercase tracking-wider text-accent underline"
-          >
-            Track Atelier Tailoring →
-          </Link>
-        </div>
+        </StaggerItem>
 
-        <div className="border border-border bg-surface-elevated p-5">
-          <div className="flex items-center justify-between text-xs text-muted-foreground">
-            <span className="uppercase tracking-wider">Ready for Dispatch</span>
-            <Clock className="h-4 w-4 text-success" />
+        <StaggerItem>
+          <div className="h-full rounded-lg border border-border bg-surface-elevated p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/60 hover:shadow-sm">
+            <div className="flex items-center justify-between text-xs text-muted-foreground">
+              <span className="uppercase tracking-wider">Ready for Dispatch</span>
+              <Clock className="h-4 w-4 text-success" />
+            </div>
+            <p className="mt-3 font-serif text-4xl font-semibold">
+              <GsapCounter value={summary.counts.readyForDispatch} />
+            </p>
+            <p className="mt-2 text-xs text-muted-foreground">
+              Awaiting courier pickup
+            </p>
           </div>
-          <p className="mt-3 font-serif text-4xl font-semibold">
-            {summary.counts.readyForDispatch}
-          </p>
-          <p className="mt-2 text-xs text-muted-foreground">
-            Awaiting courier pickup
-          </p>
-        </div>
-      </div>
+        </StaggerItem>
+      </StaggerContainer>
 
       {/* RECENT ORDERS TABLE */}
-      <div className="border border-border bg-surface-elevated p-6">
+      <EditorialReveal className="rounded-lg border border-border bg-surface-elevated p-6">
         <div className="flex items-center justify-between border-b border-border pb-4">
-          <h2 className="font-serif text-xl uppercase">Recent Orders</h2>
+          <h2 className="font-serif text-2xl font-normal">Recent Orders</h2>
           <Link
             href={`${base}/orders`}
-            className="text-xs font-semibold uppercase tracking-wider underline"
+            className="inline-flex min-h-[36px] items-center rounded-lg border border-border bg-background px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-foreground transition-colors hover:border-accent hover:text-accent"
           >
             View All Orders
           </Link>
@@ -386,7 +416,7 @@ export function AdminDashboardContainer({ adminSlug }: { adminSlug: string }) {
             emptyMessage="No recent orders found."
           />
         </div>
-      </div>
+      </EditorialReveal>
     </div>
   );
 }

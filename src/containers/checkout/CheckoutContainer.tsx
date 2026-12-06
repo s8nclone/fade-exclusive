@@ -210,7 +210,7 @@ export function CheckoutContainer() {
                   required
                   value={line1}
                   onChange={(e) => setLine1(e.target.value)}
-                  placeholder="Plot 1042, Ademola Adetokunbo Crescent, Maitama"
+                  placeholder="Abuja, Nigeria"
                   className="mt-1.5"
                 />
               </div>

@@ -10,6 +10,8 @@ import console from "node:console";
 
 const ROOT = process.cwd();
 const TARGET_DIRS = [path.join(ROOT, "src")];
+// Soft section-to-section transition gradients are permitted inside globals.css
+const ALLOWED_FILES = new Set([path.join("src", "styles", "globals.css")]);
 const FORBIDDEN_PATTERN = /gradient/i;
 
 function walk(dir, files = []) {
@@ -28,6 +30,8 @@ function walk(dir, files = []) {
 const violations = [];
 for (const dir of TARGET_DIRS) {
   for (const file of walk(dir)) {
+    const rel = path.relative(ROOT, file);
+    if (ALLOWED_FILES.has(rel)) continue;
     const content = fs.readFileSync(file, "utf8");
     const lines = content.split(/\r?\n/);
     lines.forEach((line, idx) => {

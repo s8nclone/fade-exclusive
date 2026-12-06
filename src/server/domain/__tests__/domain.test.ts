@@ -270,8 +270,8 @@ describe("Fadé Exclusive — Core Domain Unit Tests", () => {
         customerEmail: "buyer@example.com",
         customerPhone: "08031234567",
         deliveryAddress: {
-          line1: "10 Ademola Adetokunbo",
-          city: "Maitama",
+          line1: "Abuja, Nigeria",
+          city: "Abuja",
           state: "FCT",
           country: "Nigeria",
         },
@@ -291,8 +291,8 @@ describe("Fadé Exclusive — Core Domain Unit Tests", () => {
         customerEmail: "buyer@example.com",
         customerPhone: "08031234567",
         deliveryAddress: {
-          line1: "10 Ademola Adetokunbo",
-          city: "Maitama",
+          line1: "Abuja, Nigeria",
+          city: "Abuja",
           state: "FCT",
           country: "Nigeria",
         },
@@ -326,8 +326,8 @@ describe("Fadé Exclusive — Core Domain Unit Tests", () => {
         customerEmail: "funke@example.com",
         customerPhone: "+2348091234567",
         deliveryAddress: {
-          line1: "Plot 1042, Ademola Adetokunbo Crescent",
-          city: "Maitama",
+          line1: "Abuja, Nigeria",
+          city: "Abuja",
           state: "FCT",
           country: "Nigeria",
         },

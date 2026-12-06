@@ -140,7 +140,7 @@ export async function POST(request: Request) {
       afterJson: { name: newProduct.name, priceMinor: newProduct.priceMinor, status: newProduct.status },
     });
 
-    revalidateTag("products");
+    revalidateTag("products", { expire: 0 });
     revalidatePath("/shop");
     revalidatePath("/");
 

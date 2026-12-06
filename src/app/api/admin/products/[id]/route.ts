@@ -104,7 +104,7 @@ export async function PATCH(
       },
     });
 
-    revalidateTag("products");
+    revalidateTag("products", { expire: 0 });
     revalidatePath(`/shop/${product.slug}`);
     revalidatePath("/shop");
     revalidatePath("/");
@@ -164,7 +164,7 @@ export async function DELETE(
         summary: `Permanently deleted never-ordered product "${product.name}"`,
       });
 
-      revalidateTag("products");
+      revalidateTag("products", { expire: 0 });
       revalidatePath("/shop");
       revalidatePath("/");
 
@@ -185,7 +185,7 @@ export async function DELETE(
       summary: `Archived product "${product.name}"`,
     });
 
-    revalidateTag("products");
+    revalidateTag("products", { expire: 0 });
     revalidatePath(`/shop/${product.slug}`);
     revalidatePath("/shop");
     revalidatePath("/");

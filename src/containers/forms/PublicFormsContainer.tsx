@@ -17,6 +17,7 @@ import {
 import { buildDynamicFormZodSchema } from "@/services/forms/forms.schema";
 import { mediaService } from "@/services/media/media.service";
 import { FormRenderer } from "@/components/modules/FormRenderer";
+import { AtelierFaqSection } from "@/components/modules/AtelierFaqSection";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 
@@ -211,12 +212,21 @@ export function CustomFitContainer() {
           </div>
         </div>
 
-        <div className="lg:col-span-8 border border-border bg-surface-elevated p-6 sm:p-10">
-          <h2 className="mb-2 font-serif text-2xl font-normal uppercase">
+        <div className="lg:col-span-8 rounded-lg border border-border bg-surface-elevated p-6 sm:p-10">
+          <h2 className="mb-2 font-serif text-2xl font-normal">
             Bespoke Commission Form
           </h2>
           <DynamicFormSection slug="custom-fit" />
         </div>
+      </div>
+
+      <div className="mt-16 border-t border-border/60 pt-4">
+        <AtelierFaqSection
+          eyebrow="CUSTOM FIT & BESPOKE FAQ"
+          title="Questions on"
+          accentWord="bespoke sizing?"
+          className="py-12 sm:py-16"
+        />
       </div>
     </div>
   );
@@ -234,7 +244,7 @@ export function ContactContainer() {
             Contact The Atelier
           </h1>
           <p className="text-sm leading-relaxed text-muted-foreground">
-            For private fitting appointments in Maitama, Abuja, international
+            For private fitting appointments in Abuja, Nigeria, international
             stockist inquiries, press loans, or order assistance.
           </p>
 
@@ -246,7 +256,7 @@ export function ContactContainer() {
                   Abuja Flagship Atelier
                 </p>
                 <p className="mt-1 text-muted-foreground">
-                  Plot 1042, Ademola Adetokunbo Crescent, Maitama, Abuja, Nigeria
+                  Abuja, Nigeria
                 </p>
               </div>
             </div>
@@ -273,8 +283,8 @@ export function ContactContainer() {
           </div>
         </div>
 
-        <div className="lg:col-span-7 border border-border bg-surface-elevated p-6 sm:p-10">
-          <h2 className="mb-4 font-serif text-2xl font-normal uppercase">
+        <div className="lg:col-span-7 rounded-lg border border-border bg-surface-elevated p-6 sm:p-10">
+          <h2 className="mb-4 font-serif text-2xl font-normal">
             Send an Inquiry
           </h2>
           <DynamicFormSection slug="contact" />

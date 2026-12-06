@@ -2,11 +2,13 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { motion } from "motion/react";
 import { Menu, LogOut, ExternalLink } from "lucide-react";
 import { Logo } from "@/components/atoms/Logo";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { SheetDrawer } from "@/components/ui/sheet";
+import { LUXURY_EASE } from "@/components/motion/EditorialMotion";
 import {
   SidebarProvider,
   Sidebar,
@@ -113,7 +115,7 @@ export function AdminShell({
             <Link
               href="/"
               target="_blank"
-              className="inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 border border-border bg-surface-elevated px-3 text-[11px] font-semibold uppercase tracking-wider text-foreground hover:bg-muted"
+              className="inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 rounded-lg border border-border bg-surface-elevated px-3 text-[11px] font-semibold uppercase tracking-wider text-foreground transition-all duration-200 hover:border-accent hover:bg-muted active:scale-[0.98]"
             >
               <span>Store</span>
               <ExternalLink className="h-3 w-3" />
@@ -139,7 +141,7 @@ export function AdminShell({
               type="button"
               onClick={() => setDrawerOpen(true)}
               aria-label="Open admin menu"
-              className="inline-flex h-11 w-11 items-center justify-center border border-border bg-surface-elevated text-foreground cursor-pointer"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-border bg-surface-elevated text-foreground transition-colors hover:border-accent cursor-pointer"
             >
               <Menu className="h-5 w-5" />
             </button>
@@ -175,7 +177,7 @@ export function AdminShell({
                   href={item.href}
                   onClick={() => setDrawerOpen(false)}
                   className={cn(
-                    "flex min-h-[46px] items-center px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.14em]",
+                    "flex min-h-[46px] items-center rounded-lg px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.14em] transition-colors",
                     isActive
                       ? "bg-primary text-primary-foreground"
                       : "text-foreground hover:bg-surface",
@@ -190,7 +192,14 @@ export function AdminShell({
 
         {/* Independent Scroll Container for Admin Main Views */}
         <main className="flex-1 overflow-y-auto scrollbar-luxury p-4 sm:p-6 lg:p-8">
-          {children}
+          <motion.div
+            key={currentPath}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.32, ease: LUXURY_EASE }}
+          >
+            {children}
+          </motion.div>
         </main>
       </SidebarInset>
     </SidebarProvider>

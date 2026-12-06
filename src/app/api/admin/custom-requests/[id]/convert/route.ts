@@ -75,7 +75,7 @@ export async function POST(
       customerEmail: req.customerEmail,
       customerPhone: req.customerPhone,
       deliveryAddress: {
-        line1: "Maitama Atelier Fitting / Client Delivery",
+        line1: "Abuja Atelier Fitting / Client Delivery",
         city: "Abuja",
         state: "FCT",
         country: "Nigeria",

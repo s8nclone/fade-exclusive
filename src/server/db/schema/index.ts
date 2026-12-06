@@ -645,7 +645,7 @@ export const settings = pgTable("settings", {
   whatsappNumber: text("whatsapp_number").notNull().default("+2348090001234"),
   address: text("address")
     .notNull()
-    .default("Plot 1042, Ademola Adetokunbo Crescent, Maitama, Abuja, Nigeria (By Appointment)"),
+    .default("Abuja, Nigeria (By Appointment)"),
   currency: text("currency").notNull().default("NGN"),
   defaultPhoneCountry: text("default_phone_country").notNull().default("NG"),
   paymentWindowHours: integer("payment_window_hours").notNull().default(48),

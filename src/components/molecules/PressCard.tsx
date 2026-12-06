@@ -28,7 +28,7 @@ export function PressCard({
   return (
     <article
       className={cn(
-        "flex flex-col border border-border bg-surface-elevated",
+        "group flex flex-col overflow-hidden rounded-lg border border-border bg-surface-elevated transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-md",
         className,
       )}
     >
@@ -37,7 +37,7 @@ export function PressCard({
           src={coverUrl}
           alt={coverAlt}
           loading="lazy"
-          className="h-full w-full object-cover"
+          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
       </div>
       <div className="flex flex-1 flex-col justify-between p-5">

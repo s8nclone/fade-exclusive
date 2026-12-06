@@ -24,9 +24,9 @@ export const checkoutRequestSchema = z.object({
     country: z.string().min(2, "Country is required"),
   }),
   customerNotes: z.string().max(1000).optional(),
-  extraFields: z.record(z.unknown()).optional(),
+  extraFields: z.record(z.string(), z.unknown()).optional(),
   acceptedTerms: z.literal(true, {
-    errorMap: () => ({ message: "You must accept the terms and policies to place an order" }),
+    error: "You must accept the terms and policies to place an order",
   }),
   turnstileToken: z.string().optional(),
 });

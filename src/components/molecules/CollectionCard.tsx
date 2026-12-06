@@ -27,7 +27,7 @@ export function CollectionCard({
   return (
     <article
       className={cn(
-        "group flex flex-col border border-border bg-surface-elevated",
+        "group flex flex-col overflow-hidden rounded-lg border border-border bg-surface-elevated transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-md",
         className,
       )}
     >

@@ -57,7 +57,7 @@ export async function POST(
       summary: `Duplicated product "${source.name}" -> "${duplicated.name}"`,
     });
 
-    revalidateTag("products");
+    revalidateTag("products", { expire: 0 });
     revalidatePath("/shop");
 
     return jsonSuccess(mapToAdminProductDTO(duplicated), { status: 201 });

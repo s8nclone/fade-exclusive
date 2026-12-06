@@ -49,7 +49,7 @@ export async function POST(request: Request) {
       summary: `Bulk action "${parsed.action}" on ${updatedCount} product(s)`,
     });
 
-    revalidateTag("products");
+    revalidateTag("products", { expire: 0 });
     revalidatePath("/shop");
     revalidatePath("/");
 

@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { motion } from "motion/react";
 import { EmptyState } from "@/components/atoms/EmptyState";
 import { ErrorState } from "@/components/atoms/ErrorState";
 import {
@@ -9,6 +10,7 @@ import {
   type ProductCardViewProps,
   type QuickAddPayload,
 } from "@/components/molecules/ProductCard";
+import { LUXURY_EASE } from "@/components/motion/EditorialMotion";
 import { Button } from "@/components/ui/button";
 
 export interface ProductGridProps {
@@ -86,15 +88,27 @@ export function ProductGrid({
         data-testid="product-grid"
         className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
       >
-        {items.map((item) => (
-          <ProductCard
+        {items.map((item, idx) => (
+          <motion.div
             key={item.id}
-            {...item}
-            isFavorited={favoriteProductIds.includes(item.id)}
-            onToggleFavorite={onToggleFavorite}
-            onQuickAdd={onQuickAdd}
-            onPrefetch={onPrefetchProduct}
-          />
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.08 }}
+            transition={{
+              duration: 0.55,
+              delay: Math.min((idx % 3) * 0.07, 0.21),
+              ease: LUXURY_EASE,
+            }}
+          >
+            <ProductCard
+              {...item}
+              isFavorited={favoriteProductIds.includes(item.id)}
+              onToggleFavorite={onToggleFavorite}
+              onQuickAdd={onQuickAdd}
+              onPrefetch={onPrefetchProduct}
+              className="h-full"
+            />
+          </motion.div>
         ))}
         {isFetchingNextPage &&
           Array.from({ length: 3 }).map((_, idx) => (
