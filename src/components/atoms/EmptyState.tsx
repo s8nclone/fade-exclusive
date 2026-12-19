@@ -28,7 +28,7 @@ export function EmptyState({
         className,
       )}
     >
-      <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-accent">
+      <p className="text-[10px] font-semibold tracking-[0.01em] text-accent">
         {eyebrow}
       </p>
       <h3 className="mt-2 font-serif text-2xl font-normal text-foreground">
@@ -45,7 +45,7 @@ export function EmptyState({
       {actionLabel && actionHref && !onAction && (
         <a
           href={actionHref}
-          className="mt-6 inline-flex min-h-[44px] items-center justify-center bg-primary px-6 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-primary-foreground hover:bg-accent"
+          className="mt-6 inline-flex min-h-[44px] items-center justify-center bg-primary px-6 py-2.5 text-xs font-medium tracking-[0.01em] text-primary-foreground hover:bg-accent"
         >
           {actionLabel}
         </a>

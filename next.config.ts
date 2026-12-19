@@ -19,6 +19,13 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    // Lookbooks repeated the shop's products one-for-one; the shop is canonical.
+    return [
+      { source: "/collections", destination: "/shop", permanent: true },
+      { source: "/collections/:slug", destination: "/shop", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

@@ -124,7 +124,7 @@ export function OrderStatusTimeline({
                 </p>
                 <span
                   className={cn(
-                    "inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.16em]",
+                    "inline-flex items-center gap-1 text-[10px] font-semibold tracking-[0.01em]",
                     isCompleted
                       ? "text-success"
                       : isCurrent
@@ -151,7 +151,7 @@ export function OrderStatusTimeline({
 
       {history.length > 0 && (
         <div className="border border-border bg-surface-elevated p-4">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+          <p className="text-[10px] font-semibold tracking-[0.01em] text-muted-foreground">
             Atelier Activity Log
           </p>
           <ul className="mt-3 space-y-2.5">

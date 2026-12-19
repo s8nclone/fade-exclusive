@@ -40,12 +40,12 @@ export function OrderLookupContainer() {
 
   return (
     <div className="mx-auto max-w-xl px-4 py-16 sm:px-8">
-      <div className="border border-border bg-surface-elevated p-8 space-y-6">
+      <div className="border-t border-foreground pt-8 space-y-6">
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-accent">
+          <p className="text-[10px] font-semibold tracking-[0.01em] text-accent">
             GUEST ORDER TRACKING
           </p>
-          <h1 className="mt-2 font-serif text-3xl font-normal uppercase">
+          <h1 className="mt-2 font-serif text-3xl font-normal ">
             Track Your Order
           </h1>
           <p className="mt-2 text-xs text-muted-foreground">
@@ -59,7 +59,7 @@ export function OrderLookupContainer() {
           <div>
             <label
               htmlFor="lookup-order"
-              className="text-xs font-semibold uppercase tracking-wider"
+              className="text-xs font-semibold tracking-wider"
             >
               Order Number *
             </label>
@@ -69,14 +69,14 @@ export function OrderLookupContainer() {
               value={orderNumber}
               onChange={(e) => setOrderNumber(e.target.value)}
               placeholder="FADE-2026-0001"
-              className="mt-1.5 font-mono uppercase"
+              className="mt-1.5 font-mono "
             />
           </div>
 
           <div>
             <label
               htmlFor="lookup-email"
-              className="text-xs font-semibold uppercase tracking-wider"
+              className="text-xs font-semibold tracking-wider"
             >
               Email Address *
             </label>

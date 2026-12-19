@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
+import { useUiStore } from "@/stores/ui.store";
 
 export interface CartStoredItem {
   variantId: string;
@@ -19,6 +20,7 @@ interface CartStoreState {
   hasHydrated: boolean;
   setHasHydrated: (hydrated: boolean) => void;
   addItem: (item: CartStoredItem) => void;
+  addItemSilently: (item: CartStoredItem) => void;
   updateQuantity: (variantId: string, qty: number) => void;
   changeVariant: (
     oldVariantId: string,
@@ -39,7 +41,15 @@ export const useCartStore = create<CartStoreState>()(
       couponCode: null,
       hasHydrated: false,
       setHasHydrated: (hydrated) => set({ hasHydrated: hydrated }),
-      addItem: (incoming) =>
+      addItem: (incoming) => {
+        const name = incoming.productNameHint ?? "Piece";
+        const size = incoming.variantLabelHint;
+        useUiStore
+          .getState()
+          .announceBagAdd(size ? `${name} · ${size} added to your bag` : `${name} added to your bag`);
+        get().addItemSilently(incoming);
+      },
+      addItemSilently: (incoming) =>
         set((state) => {
           const existingIndex = state.items.findIndex(
             (i) => i.variantId === incoming.variantId,

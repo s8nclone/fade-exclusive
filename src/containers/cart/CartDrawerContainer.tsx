@@ -1,5 +1,6 @@
 "use client";
 
+import { GlassPanel } from "@/components/immersive/GlassPanel";
 import * as React from "react";
 import Link from "next/link";
 import {
@@ -61,7 +62,7 @@ export function CartBagContents({
   if (items.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-14 text-center">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-accent">
+        <p className="text-[10px] font-semibold tracking-[0.01em] text-accent">
           ATELIER BAG
         </p>
         <h3 className="mt-2 font-serif text-2xl font-normal text-foreground">
@@ -74,7 +75,7 @@ export function CartBagContents({
         <Link
           href="/shop"
           onClick={onNavigateCheckout}
-          className="mt-6 inline-flex min-h-[44px] items-center justify-center bg-primary px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-primary-foreground hover:bg-accent"
+          className="mt-6 inline-flex min-h-[44px] items-center justify-center bg-primary px-6 py-2.5 text-xs font-semibold tracking-[0.01em] text-primary-foreground hover:bg-accent"
         >
           Explore Collection
         </Link>
@@ -125,7 +126,7 @@ export function CartBagContents({
                       <div className="flex items-start justify-between gap-2">
                         <div>
                           {line.categoryName && (
-                            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                            <p className="text-[10px] font-semibold tracking-[0.01em] text-muted-foreground">
                               {line.categoryName}
                             </p>
                           )}
@@ -218,7 +219,7 @@ export function CartBagContents({
                         <button
                           type="button"
                           onClick={() => toggleDetails(line.variantId)}
-                          className="inline-flex cursor-pointer items-center gap-1 font-semibold uppercase tracking-[0.14em] text-foreground hover:text-accent"
+                          className="inline-flex cursor-pointer items-center gap-1 font-semibold tracking-[0.01em] text-foreground hover:text-accent"
                         >
                           {isExpanded ? (
                             <>
@@ -236,7 +237,7 @@ export function CartBagContents({
                         <Link
                           href={`/shop/${line.productSlug}`}
                           onClick={onNavigateCheckout}
-                          className="inline-flex items-center gap-1 font-semibold uppercase tracking-[0.14em] text-accent underline underline-offset-4 hover:text-foreground"
+                          className="inline-flex items-center gap-1 font-semibold tracking-[0.01em] text-accent underline underline-offset-4 hover:text-foreground"
                         >
                           <Eye className="h-3.5 w-3.5" />
                           <span>View Full Piece</span>
@@ -247,7 +248,7 @@ export function CartBagContents({
 
                   {/* Expanded Product Details Panel Inside the Bag */}
                   {isExpanded && (
-                    <div className="border border-border bg-surface p-3.5 text-xs space-y-2">
+                    <div className="bg-surface p-3.5 text-xs space-y-2">
                       {line.description && (
                         <p className="leading-relaxed text-foreground/90">
                           {line.description}
@@ -255,7 +256,7 @@ export function CartBagContents({
                       )}
                       {line.fabricNotes && (
                         <p className="text-[11px] text-muted-foreground">
-                          <strong className="uppercase tracking-wider text-foreground">
+                          <strong className="tracking-wider text-foreground">
                             Fabric:{" "}
                           </strong>
                           {line.fabricNotes}
@@ -263,7 +264,7 @@ export function CartBagContents({
                       )}
                       {line.fitNotes && (
                         <p className="text-[11px] text-muted-foreground">
-                          <strong className="uppercase tracking-wider text-foreground">
+                          <strong className="tracking-wider text-foreground">
                             Fit:{" "}
                           </strong>
                           {line.fitNotes}
@@ -282,7 +283,7 @@ export function CartBagContents({
                         <Link
                           href={`/shop/${line.productSlug}`}
                           onClick={onNavigateCheckout}
-                          className="inline-flex items-center gap-1 bg-obsidian px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-obsidian-foreground hover:bg-accent hover:text-accent-foreground"
+                          className="inline-flex items-center gap-1 bg-obsidian px-3 py-1.5 text-[10px] font-semibold tracking-[0.01em] text-foreground hover:bg-accent hover:text-accent-foreground"
                         >
                           <Eye className="h-3 w-3" />
                           <span>Open Full Product Page</span>
@@ -304,7 +305,7 @@ export function CartBagContents({
       <div className="border-t border-border pt-4">
         <label
           htmlFor="cart-coupon-input"
-          className="text-[11px] font-semibold uppercase tracking-[0.18em] text-foreground"
+          className="text-[11px] font-semibold tracking-[0.01em] text-foreground"
         >
           Privilege or Coupon Code
         </label>
@@ -314,7 +315,7 @@ export function CartBagContents({
             placeholder="e.g. FADE10"
             value={couponInput}
             onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
-            className="uppercase"
+            className=""
           />
           <Button
             type="button"
@@ -359,7 +360,7 @@ export function CartBagContents({
 
       {/* Pricing Summary */}
       {data && (
-        <div className="space-y-2 border-t border-border pt-4 text-xs">
+        <GlassPanel className="space-y-2 bg-surface/80 p-4 text-xs" drift={6} tilt={2}>
           <div className="flex justify-between">
             <span className="text-muted-foreground">Subtotal</span>
             <span className="font-medium">
@@ -393,7 +394,7 @@ export function CartBagContents({
               </span>
             </div>
           )}
-        </div>
+        </GlassPanel>
       )}
 
       <div className="pt-2">
@@ -406,9 +407,9 @@ export function CartBagContents({
             href="/checkout"
             onClick={onNavigateCheckout}
             data-testid="proceed-to-checkout-link"
-            className="flex min-h-[48px] w-full items-center justify-center bg-primary px-6 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary-foreground hover:bg-accent"
+            className="flex min-h-[48px] w-full items-center justify-center bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-colors duration-300 hover:bg-accent"
           >
-            Proceed to Guest Checkout
+            Checkout
           </Link>
         )}
       </div>

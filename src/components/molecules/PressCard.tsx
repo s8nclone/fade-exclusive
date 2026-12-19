@@ -28,7 +28,7 @@ export function PressCard({
   return (
     <article
       className={cn(
-        "group flex flex-col overflow-hidden rounded-lg border border-border bg-surface-elevated transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-md",
+        "group flex flex-col",
         className,
       )}
     >
@@ -37,12 +37,12 @@ export function PressCard({
           src={coverUrl}
           alt={coverAlt}
           loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
         />
       </div>
-      <div className="flex flex-1 flex-col justify-between p-5">
+      <div className="flex flex-1 flex-col justify-between pt-5">
         <div>
-          <div className="flex items-center justify-between gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">
+          <div className="flex items-center justify-between gap-2 text-[10px] font-semibold tracking-[0.01em] text-accent">
             <span>{outlet}</span>
             <span className="text-muted-foreground">{formatUtcDate(publishedDate)}</span>
           </div>
@@ -60,7 +60,7 @@ export function PressCard({
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.18em] text-foreground hover:text-accent"
+            className="inline-flex items-center gap-1.5 text-xs font-medium tracking-[0.01em] text-foreground hover:text-accent"
           >
             <span>Read Editorial</span>
             <ExternalLink className="h-3.5 w-3.5" />
@@ -73,7 +73,7 @@ export function PressCard({
 
 export function PressCardSkeleton() {
   return (
-    <div className="flex flex-col border border-border bg-surface-elevated">
+    <div className="flex flex-col border-t border-foreground">
       <Skeleton className="aspect-[16/10] w-full" />
       <div className="p-5 space-y-3">
         <Skeleton className="h-3 w-36" />

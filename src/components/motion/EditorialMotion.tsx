@@ -192,7 +192,7 @@ export function StickyDeckCard({
       transition={{ duration: 0.7, ease: LUXURY_EASE }}
       style={{ top: `${topOffset}px` }}
       className={cn(
-        "sticky rounded-lg border border-border bg-surface-elevated shadow-sm transition-shadow duration-300 hover:shadow-md",
+        "sticky rounded-lg border border-border bg-surface-elevated transition-shadow duration-300 hover:shadow-md",
         className,
       )}
     >

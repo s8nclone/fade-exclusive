@@ -30,7 +30,7 @@ export function ModalDialog({
         <BaseDialog.Backdrop className="fixed inset-0 z-50 bg-obsidian/70 transition-opacity" />
         <BaseDialog.Popup
           className={cn(
-            "fixed left-1/2 top-1/2 z-50 w-[94vw] max-w-lg -translate-x-1/2 -translate-y-1/2 border border-border bg-background p-6 shadow-xl focus:outline-none max-h-[90vh] overflow-y-auto",
+            "fixed left-1/2 top-1/2 z-50 w-[94vw] max-w-lg -translate-x-1/2 -translate-y-1/2 border border-border bg-background p-6 focus:outline-none max-h-[90vh] overflow-y-auto",
             maxWidthClass,
             className,
           )}

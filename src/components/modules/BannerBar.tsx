@@ -50,7 +50,7 @@ export function BannerBar({ banner, onDismiss, className }: BannerBarProps) {
           className,
         )}
       >
-        <div className="mx-auto flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-center text-[11px] font-medium tracking-[0.14em] uppercase">
+        <div className="mx-auto flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-center text-[11px] font-medium tracking-[0.01em]">
           <span>{banner.title}</span>
           {banner.ctaLabel && banner.ctaUrl && (
             <Link
@@ -86,7 +86,7 @@ export function BannerBar({ banner, onDismiss, className }: BannerBarProps) {
     >
       <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 md:flex-row md:items-center">
         <div className="max-w-2xl">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.28em] opacity-75">
+          <p className="text-[10px] font-semibold tracking-[0.01em] opacity-75">
             ATELIER PRIVILEGE
           </p>
           <h2 className="mt-2 font-serif text-2xl font-normal tracking-wide md:text-3xl">
@@ -99,7 +99,7 @@ export function BannerBar({ banner, onDismiss, className }: BannerBarProps) {
         {banner.ctaLabel && banner.ctaUrl && (
           <Link
             href={banner.ctaUrl}
-            className="inline-flex min-h-[46px] shrink-0 items-center justify-center bg-(--banner-btn-bg) px-7 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-(--banner-btn-fg) transition-opacity hover:opacity-90"
+            className="inline-flex min-h-[46px] shrink-0 items-center justify-center bg-(--banner-btn-bg) px-7 py-3 text-xs font-semibold tracking-[0.01em] text-(--banner-btn-fg) transition-opacity hover:opacity-90"
           >
             {banner.ctaLabel}
           </Link>

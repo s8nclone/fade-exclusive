@@ -60,7 +60,7 @@ export function ProductGrid({
     return (
       <div
         data-testid="product-grid-skeleton"
-        className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+        className="grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-6 sm:gap-y-14 lg:grid-cols-3"
       >
         {Array.from({ length: 6 }).map((_, idx) => (
           <ProductCardSkeleton key={idx} />
@@ -86,7 +86,7 @@ export function ProductGrid({
     <div className="space-y-10">
       <div
         data-testid="product-grid"
-        className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+        className="grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-6 sm:gap-y-14 lg:grid-cols-3"
       >
         {items.map((item, idx) => (
           <motion.div
@@ -128,7 +128,7 @@ export function ProductGrid({
             {isFetchingNextPage ? "Loading Pieces..." : "Load More Pieces"}
           </Button>
         ) : (
-          <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">
+          <p className="text-xs tracking-[0.01em] text-muted-foreground">
             Showing all {items.length} atelier piece{items.length === 1 ? "" : "s"}
           </p>
         )}

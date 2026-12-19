@@ -1,5 +1,6 @@
 "use client";
 
+import { GlassPanel } from "@/components/immersive/GlassPanel";
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -116,12 +117,12 @@ export function CheckoutContainer() {
       <div className="mb-6">
         <Link
           href="/shop"
-          className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground hover:text-foreground"
+          className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.01em] text-muted-foreground hover:text-foreground"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Continue Shopping</span>
         </Link>
-        <h1 className="mt-3 font-serif text-3xl font-normal uppercase sm:text-4xl">
+        <h1 className="mt-3 font-serif text-3xl font-normal sm:text-4xl">
           Guest Checkout &amp; Reservation
         </h1>
         <p className="mt-1 text-xs text-muted-foreground">
@@ -134,15 +135,15 @@ export function CheckoutContainer() {
         {/* LEFT COLUMN: GUEST FORM */}
         <div className="lg:col-span-7 space-y-8">
           {/* 1. Contact Info */}
-          <section className="border border-border bg-surface-elevated p-6 space-y-4">
-            <h2 className="font-serif text-xl font-normal uppercase">
+          <section className="border-t border-foreground pt-6 space-y-4">
+            <h2 className="font-serif text-xl font-normal ">
               1. Client Contact Details
             </h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="sm:col-span-2">
                 <label
                   htmlFor="chk-name"
-                  className="text-xs font-semibold uppercase tracking-wider"
+                  className="text-xs font-semibold tracking-wider"
                 >
                   Full Name *
                 </label>
@@ -158,7 +159,7 @@ export function CheckoutContainer() {
               <div>
                 <label
                   htmlFor="chk-email"
-                  className="text-xs font-semibold uppercase tracking-wider"
+                  className="text-xs font-semibold tracking-wider"
                 >
                   Email Address *
                 </label>
@@ -175,7 +176,7 @@ export function CheckoutContainer() {
               <div>
                 <label
                   htmlFor="chk-phone"
-                  className="text-xs font-semibold uppercase tracking-wider"
+                  className="text-xs font-semibold tracking-wider"
                 >
                   WhatsApp / Phone Number *
                 </label>
@@ -193,15 +194,15 @@ export function CheckoutContainer() {
           </section>
 
           {/* 2. Delivery Address & Shipping */}
-          <section className="border border-border bg-surface-elevated p-6 space-y-4">
-            <h2 className="font-serif text-xl font-normal uppercase">
+          <section className="border-t border-foreground pt-6 space-y-4">
+            <h2 className="font-serif text-xl font-normal ">
               2. Delivery Destination &amp; Courier
             </h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="sm:col-span-2">
                 <label
                   htmlFor="chk-line1"
-                  className="text-xs font-semibold uppercase tracking-wider"
+                  className="text-xs font-semibold tracking-wider"
                 >
                   Street Address *
                 </label>
@@ -217,7 +218,7 @@ export function CheckoutContainer() {
               <div className="sm:col-span-2">
                 <label
                   htmlFor="chk-line2"
-                  className="text-xs font-semibold uppercase tracking-wider"
+                  className="text-xs font-semibold tracking-wider"
                 >
                   Apartment / Suite / Landmark (Optional)
                 </label>
@@ -232,7 +233,7 @@ export function CheckoutContainer() {
               <div>
                 <label
                   htmlFor="chk-city"
-                  className="text-xs font-semibold uppercase tracking-wider"
+                  className="text-xs font-semibold tracking-wider"
                 >
                   City *
                 </label>
@@ -247,7 +248,7 @@ export function CheckoutContainer() {
               <div>
                 <label
                   htmlFor="chk-state"
-                  className="text-xs font-semibold uppercase tracking-wider"
+                  className="text-xs font-semibold tracking-wider"
                 >
                   State / Region *
                 </label>
@@ -262,7 +263,7 @@ export function CheckoutContainer() {
               <div>
                 <label
                   htmlFor="chk-postal"
-                  className="text-xs font-semibold uppercase tracking-wider"
+                  className="text-xs font-semibold tracking-wider"
                 >
                   Postal Code
                 </label>
@@ -276,7 +277,7 @@ export function CheckoutContainer() {
               <div>
                 <label
                   htmlFor="chk-country"
-                  className="text-xs font-semibold uppercase tracking-wider"
+                  className="text-xs font-semibold tracking-wider"
                 >
                   Country *
                 </label>
@@ -292,7 +293,7 @@ export function CheckoutContainer() {
 
             {/* Shipping Options */}
             <div className="pt-3 space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-wider">
+              <p className="text-xs font-semibold tracking-wider">
                 Select Delivery Method
               </p>
               <div className="space-y-2">
@@ -328,8 +329,8 @@ export function CheckoutContainer() {
 
           {/* 3. Dynamic Checkout Extra Fields (configured via Admin Form Builder) */}
           {extraForm && extraForm.fields.length > 0 && (
-            <section className="border border-border bg-surface-elevated p-6 space-y-4">
-              <h2 className="font-serif text-xl font-normal uppercase">
+            <section className="border-t border-foreground pt-6 space-y-4">
+              <h2 className="font-serif text-xl font-normal ">
                 3. {extraForm.title}
               </h2>
               <FormRenderer
@@ -342,10 +343,10 @@ export function CheckoutContainer() {
           )}
 
           {/* 4. Order Notes */}
-          <section className="border border-border bg-surface-elevated p-6 space-y-3">
+          <section className="border-t border-foreground pt-6 space-y-3">
             <label
               htmlFor="chk-notes"
-              className="text-xs font-semibold uppercase tracking-wider"
+              className="text-xs font-semibold tracking-wider"
             >
               Special Tailoring or Delivery Notes (Optional)
             </label>
@@ -360,8 +361,8 @@ export function CheckoutContainer() {
 
         {/* RIGHT COLUMN: SERVER-AUTHORITATIVE ORDER SUMMARY */}
         <div className="lg:col-span-5">
-          <div className="sticky top-24 border border-border bg-surface p-6 space-y-6">
-            <h2 className="font-serif text-2xl font-normal uppercase border-b border-border pb-3">
+          <GlassPanel outerClassName="sticky top-24" className="space-y-6 bg-surface/80 p-6" drift={8} tilt={2}>
+            <h2 className="font-serif text-2xl font-normal border-b border-border pb-3">
               Order Summary
             </h2>
 
@@ -399,7 +400,7 @@ export function CheckoutContainer() {
                 onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
                 placeholder="PROMO CODE"
                 aria-label="Promo code"
-                className="h-10 text-xs uppercase"
+                className="h-10 text-xs "
               />
               <Button
                 type="button"
@@ -489,7 +490,7 @@ export function CheckoutContainer() {
                 <span>Official printable receipt issued once verified.</span>
               </p>
             </div>
-          </div>
+          </GlassPanel>
         </div>
       </form>
     </div>

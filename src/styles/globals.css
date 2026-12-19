@@ -1,39 +1,40 @@
 @import "tailwindcss";
+@import "./runway.css";
 
 :root {
-  /* TODO(owner): Brand tokens configured from Fadé Exclusives 2026 Portfolio */
-  --background: #f4f1ea;
-  --foreground: #161412;
-  --surface: #eae4d8;
-  --surface-elevated: #faf8f4;
-  --obsidian: #161412;
-  --obsidian-foreground: #f4f1ea;
-  --primary: #161412;
-  --primary-foreground: #f4f1ea;
-  --accent: #9e7344;
-  --accent-foreground: #faf8f4;
-  --muted: #e3ddd0;
-  --muted-foreground: #5e564e;
-  --border: #d6cfc1;
-  --input: #d6cfc1;
-  --ring: #9e7344;
+  --background: #ffffff;
+  --foreground: #151413;
+  --surface: #f4f3f0;
+  --surface-elevated: #ffffff;
+  --obsidian: #151413;
+  --obsidian-foreground: #ffffff;
+  --primary: #151413;
+  --primary-foreground: #ffffff;
+  --accent: #8a5a2b;
+  --accent-foreground: #ffffff;
+  --muted: #ecebe7;
+  --muted-foreground: #66625c;
+  --border: #c8c8c8;
+  --input: #c8c8c8;
+  --ring: #151413;
   --destructive: #9e2a2b;
-  --destructive-foreground: #faf8f4;
+  --destructive-foreground: #ffffff;
   --success: #2a5c43;
-  --success-foreground: #faf8f4;
+  --success-foreground: #ffffff;
   --warning: #a66e28;
-  --warning-foreground: #faf8f4;
+  --warning-foreground: #ffffff;
 
-  /* Dynamic Banner Defaults (overridden via inline CSS variables) */
-  --banner-bg: #161412;
-  --banner-fg: #f4f1ea;
-  --banner-btn-bg: #9e7344;
-  --banner-btn-fg: #faf8f4;
+  --banner-bg: #151413;
+  --banner-fg: #ffffff;
+  --banner-btn-bg: #ffffff;
+  --banner-btn-fg: #151413;
 
-  --radius-sm: 8px;
-  --radius-md: 8px;
-  --radius-lg: 8px;
-  --radius-ui: 8px;
+  --radius-ui: 0px;
+
+  --cutout-fade: linear-gradient(to bottom, #000 78%, transparent 100%);
+  --ease-silk: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-sweep: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 @theme inline {
@@ -58,8 +59,14 @@
   --color-success-foreground: var(--success-foreground);
   --color-warning: var(--warning);
   --color-warning-foreground: var(--warning-foreground);
-  --font-serif: var(--font-cormorant), Georgia, Cambria, "Times New Roman", Times, serif;
-  --font-sans: var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: var(--font-geist), Helvetica, Arial, sans-serif;
+  --font-sans: var(--font-geist), Helvetica, Arial, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
 }
 
 * {
@@ -108,24 +115,53 @@ body {
   display: none;
 }
 
-/* Soft section-to-section tonal transitions */
-.section-fade-obsidian-to-bg {
-  background: linear-gradient(180deg, #161412 0%, #2d2823 28%, #9b9284 68%, #f4f1ea 100%);
+/* Browser surfaces carry the design too */
+::selection {
+  background: var(--foreground);
+  color: var(--background);
 }
-.section-fade-bg-to-surface {
-  background: linear-gradient(180deg, #f4f1ea 0%, #eae4d8 100%);
+:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 3px;
 }
-.section-fade-surface-to-bg {
-  background: linear-gradient(180deg, #eae4d8 0%, #f4f1ea 100%);
+h1, h2, h3, .font-serif {
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
-.section-fade-bg-to-obsidian {
-  background: linear-gradient(180deg, #f4f1ea 0%, #9b9284 35%, #2d2823 72%, #161412 100%);
+p { text-wrap: pretty; }
+.nav-link {
+  position: relative;
 }
-.section-fade-surface-to-obsidian {
-  background: linear-gradient(180deg, #eae4d8 0%, #938a7c 35%, #2d2823 72%, #161412 100%);
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 6px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s var(--ease-silk);
 }
+.nav-link:hover::after,
+.nav-link[data-active]::after { transform: scaleX(1); }
+.link-draw {
+  position: relative;
+  display: inline-block;
+}
+.link-draw::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -2px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s var(--ease-silk);
+}
+.link-draw:hover::after, a:focus-visible > .link-draw::after, .link-draw:focus-visible::after { transform: scaleX(1); }
+.tabular { font-variant-numeric: tabular-nums; }
 
-/* Soft radial vignette mask so ancestral heritage artifacts melt seamlessly into backdrops */
+/* Heritage artifact mask kept for legacy pages */
 .heritage-artifact-mask {
   -webkit-mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 42%, transparent 96%);
   mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 42%, transparent 96%);
@@ -141,3 +177,65 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+
+/* ---------- motion engine ---------- */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+.fx-ring { transition: width .35s var(--ease-silk), height .35s var(--ease-silk), background-color .35s; }
+.fx-ring[data-hot="1"] { width: 76px; height: 76px; background-color: rgb(255 255 255 / 1); }
+.fx-line { will-change: transform; }
+@keyframes page-in { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+.page-in { animation: page-in .9s var(--ease-silk) backwards; }
+@media (prefers-reduced-motion: reduce) { .page-in { animation: none; } }
+
+/* ---------- calls to action: real buttons, not text links ---------- */
+.cta {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  min-height: 3.25rem;
+  padding: 0 1.6rem;
+  overflow: hidden;
+  border: 1px solid var(--foreground);
+  color: var(--foreground);
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 0.5s var(--ease-silk), transform 0.4s var(--ease-silk);
+}
+.cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--foreground);
+  transform: translateY(101%);
+  transition: transform 0.55s var(--ease-silk);
+}
+.cta::after {
+  content: "→";
+  transition: transform 0.45s var(--ease-silk);
+}
+.cta:hover { color: var(--background); }
+.cta:hover::before { transform: translateY(0); }
+.cta:hover::after { transform: translateX(5px); }
+.cta:active { transform: scale(0.98); }
+.cta-solid { background: var(--foreground); color: var(--background); }
+.cta-solid::before { background: var(--accent); }
+.cta-solid:hover { color: var(--background); border-color: var(--accent); }
+.cta-light { border-color: var(--background); color: var(--background); }
+.cta-light::before { background: var(--background); }
+.cta-light:hover { color: var(--foreground); }
+.cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+@media (max-width: 520px) { .cta-row .cta { width: 100%; justify-content: space-between; } }
+
+@keyframes swipe-nudge { 0%, 100% { opacity: .25; transform: translateX(0); } 50% { opacity: 1; transform: translateX(4px); } }
+.swipe-arrows span { animation: swipe-nudge 1.2s ease-in-out infinite; }
+.swipe-arrows span:nth-child(2) { animation-delay: .15s; }
+.swipe-arrows span:nth-child(3) { animation-delay: .3s; }
+@media (prefers-reduced-motion: reduce) { .swipe-arrows span { animation: none; opacity: 1; } }

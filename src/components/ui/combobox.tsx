@@ -76,10 +76,10 @@ export function Combobox({
       >
         <div
           className={cn(
-            "relative flex min-h-[44px] w-full items-center border bg-surface-elevated px-3 text-sm text-foreground transition-colors focus-within:border-accent focus-within:ring-1 focus-within:ring-accent",
+            "relative flex min-h-[52px] w-full items-center border-0 border-b bg-transparent text-base text-foreground transition-colors focus-within:border-foreground",
             ariaInvalid
               ? "border-destructive"
-              : "border-border hover:border-foreground/50",
+              : "border-foreground/25 hover:border-foreground/60",
             disabled && "cursor-not-allowed opacity-50",
           )}
         >
@@ -110,17 +110,17 @@ export function Combobox({
 
         <ComboboxPortal>
           <ComboboxPositioner sideOffset={4} align="start" className="z-50 outline-none">
-            <ComboboxPopup className="z-50 max-h-72 w-[var(--anchor-width)] overflow-y-auto border border-accent bg-surface-elevated p-1 text-foreground shadow-xl outline-none">
+            <ComboboxPopup className="z-50 max-h-72 w-[var(--anchor-width)] overflow-y-auto border border-border bg-background p-1.5 text-foreground shadow-[0_30px_70px_-24px_rgb(21_20_19/0.35)] outline-none">
               <ComboboxEmpty className="px-3.5 py-3 text-center text-xs text-muted-foreground">
                 {emptyMessage}
               </ComboboxEmpty>
-              <ComboboxList className="divide-y divide-border/50">
+              <ComboboxList className="">
                 {(item: SelectOption) => (
                   <ComboboxItem
                     key={item.value}
                     value={item}
                     disabled={item.disabled}
-                    className="relative flex w-full cursor-pointer select-none items-center justify-between gap-3 px-3.5 py-2.5 text-xs text-foreground outline-none transition-colors data-[highlighted]:bg-surface data-[selected]:bg-obsidian data-[selected]:font-semibold data-[selected]:text-obsidian-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50"
+                    className="relative flex w-full cursor-pointer select-none items-center justify-between gap-3 px-3.5 py-3 text-sm text-foreground outline-none transition-[background-color,padding] duration-300 data-[highlighted]:bg-surface data-[highlighted]:pl-5 data-[selected]:font-semibold data-[disabled]:pointer-events-none data-[disabled]:opacity-50"
                   >
                     <div className="min-w-0 flex-1">
                       <p className="truncate leading-snug">{item.label}</p>

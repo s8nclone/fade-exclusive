@@ -3,28 +3,23 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 export const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-xs font-medium uppercase tracking-[0.14em] transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 min-h-[44px] px-5 py-2.5 cursor-pointer",
+  "group/btn relative isolate inline-flex cursor-pointer items-center justify-center gap-2 overflow-hidden whitespace-nowrap text-sm font-medium transition-[color,border-color,transform] duration-500 ease-[cubic-bezier(.16,1,.3,1)] before:absolute before:inset-0 before:-z-10 before:translate-y-[101%] before:transition-transform before:duration-500 before:ease-[cubic-bezier(.16,1,.3,1)] hover:before:translate-y-0 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-40 min-h-[44px] px-6 py-2.5",
   {
     variants: {
       variant: {
-        default:
-          "bg-primary text-primary-foreground hover:bg-accent hover:text-accent-foreground",
-        accent:
-          "bg-accent text-accent-foreground hover:bg-primary hover:text-primary-foreground",
+        default: "bg-primary text-primary-foreground before:bg-accent",
+        accent: "bg-accent text-accent-foreground before:bg-primary",
         outline:
-          "border border-foreground/30 bg-transparent text-foreground hover:border-foreground hover:bg-surface",
-        secondary:
-          "bg-surface text-foreground hover:bg-muted",
-        ghost:
-          "bg-transparent text-foreground hover:bg-surface",
-        destructive:
-          "bg-destructive text-destructive-foreground hover:opacity-90",
-        link: "text-foreground underline-offset-4 hover:underline min-h-0 px-0 py-0",
+          "border border-foreground/30 bg-transparent text-foreground before:bg-foreground hover:border-foreground hover:text-background",
+        secondary: "bg-surface text-foreground before:bg-foreground hover:text-background",
+        ghost: "bg-transparent text-foreground before:bg-surface",
+        destructive: "bg-destructive text-destructive-foreground before:bg-foreground",
+        link: "min-h-0 px-0 py-0 text-foreground before:hidden underline-offset-4 hover:underline",
       },
       size: {
-        default: "min-h-[44px] px-5 py-2.5",
-        sm: "min-h-[38px] px-3.5 py-1.5 text-[11px]",
-        lg: "min-h-[52px] px-8 py-3.5 text-xs",
+        default: "min-h-[44px] px-6 py-2.5",
+        sm: "min-h-[38px] px-4 py-1.5 text-xs",
+        lg: "min-h-[56px] px-9 py-3.5 text-base",
         icon: "h-11 w-11 p-0",
       },
     },
@@ -45,6 +40,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       <button
         ref={ref}
         type={type}
+        data-magnetic={size === "icon" || variant === "link" ? undefined : ""}
         className={cn(buttonVariants({ variant, size, className }))}
         {...props}
       />

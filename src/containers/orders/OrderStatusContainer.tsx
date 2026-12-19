@@ -56,10 +56,10 @@ export function OrderStatusContainer({ token }: { token: string }) {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-8 sm:py-14 space-y-10">
       {/* HEADER SUMMARY BANNER */}
-      <div className="border border-border bg-obsidian p-6 text-obsidian-foreground sm:p-8">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-obsidian-foreground/20 pb-6">
+      <div className="bg-surface p-6 text-foreground sm:p-8">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-6">
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-accent">
+            <p className="text-[10px] font-semibold tracking-[0.01em] text-accent">
               ATELIER ORDER &amp; PAYMENT INSTRUCTIONS
             </p>
             <div className="mt-2 flex flex-wrap items-center gap-3">
@@ -74,7 +74,7 @@ export function OrderStatusContainer({ token }: { token: string }) {
           {order.latestReceiptToken && (
             <Link
               href={`/receipt/${order.latestReceiptToken}`}
-              className="inline-flex min-h-11 items-center gap-2 bg-accent px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-accent-foreground"
+              className="inline-flex min-h-11 items-center gap-2 bg-accent px-5 py-2.5 text-xs font-semibold tracking-[0.01em] text-accent-foreground"
             >
               <FileText className="h-4 w-4" />
               <span>View Official Receipt</span>
@@ -84,7 +84,7 @@ export function OrderStatusContainer({ token }: { token: string }) {
 
         <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 text-xs">
           <div>
-            <p className="uppercase tracking-wider text-obsidian-foreground/70">
+            <p className="tracking-wider text-foreground/70">
               Payment Reference Code
             </p>
             <div className="mt-1.5 flex flex-wrap items-center gap-2">
@@ -93,13 +93,13 @@ export function OrderStatusContainer({ token }: { token: string }) {
               </span>
               <CopyButton value={order.referenceCode} label="Copy Ref" />
             </div>
-            <p className="mt-1 text-[11px] text-obsidian-foreground/70">
+            <p className="mt-1 text-[11px] text-foreground/70">
               Include this exact code in your bank transfer narration.
             </p>
           </div>
 
           <div>
-            <p className="uppercase tracking-wider text-obsidian-foreground/70">
+            <p className="tracking-wider text-foreground/70">
               Total / Amount Due
             </p>
             <div className="mt-1.5 flex flex-wrap items-center gap-2">
@@ -107,7 +107,7 @@ export function OrderStatusContainer({ token }: { token: string }) {
                 amountMinor={order.amountDueMinor}
                 currency={order.currency}
                 size="md"
-                className="text-obsidian-foreground"
+                className="text-foreground"
               />
               <CopyButton
                 value={String(Math.round(order.amountDueMinor / 100))}
@@ -128,7 +128,7 @@ export function OrderStatusContainer({ token }: { token: string }) {
           </div>
 
           <div>
-            <p className="uppercase tracking-wider text-obsidian-foreground/70">
+            <p className="tracking-wider text-foreground/70">
               Reservation Window
             </p>
             <p className="mt-1.5 flex items-center gap-1.5 font-medium">
@@ -138,11 +138,11 @@ export function OrderStatusContainer({ token }: { token: string }) {
           </div>
 
           <div>
-            <p className="uppercase tracking-wider text-obsidian-foreground/70">
+            <p className="tracking-wider text-foreground/70">
               Client &amp; Destination
             </p>
             <p className="mt-1.5 font-medium">{order.customerName}</p>
-            <p className="text-obsidian-foreground/75">{order.deliveryCityState}</p>
+            <p className="text-foreground/75">{order.deliveryCityState}</p>
           </div>
         </div>
       </div>
@@ -150,10 +150,10 @@ export function OrderStatusContainer({ token }: { token: string }) {
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
         {/* LEFT COLUMN: BANK DETAILS + WHATSAPP RECEIPT CTA */}
         <div className="lg:col-span-7 space-y-8">
-          <section className="border border-border bg-surface-elevated p-6 space-y-5">
+          <section className="border-t border-foreground pt-6 space-y-5">
             <div className="flex items-center gap-2.5 border-b border-border pb-4">
               <Landmark className="h-5 w-5 text-accent" />
-              <h2 className="font-serif text-2xl font-normal uppercase">
+              <h2 className="font-serif text-2xl font-normal ">
                 Step 1: Direct Bank Transfer Details
               </h2>
             </div>
@@ -162,10 +162,10 @@ export function OrderStatusContainer({ token }: { token: string }) {
               {order.bankAccounts.map((bank) => (
                 <div
                   key={bank.id}
-                  className="border border-border bg-surface p-5 space-y-3"
+                  className="bg-surface p-5 space-y-3"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+                    <span className="text-xs font-semibold tracking-[0.01em] text-accent">
                       {bank.label}
                     </span>
                     <span className="text-xs font-semibold">{bank.bankName}</span>
@@ -201,10 +201,10 @@ export function OrderStatusContainer({ token }: { token: string }) {
           </section>
 
           {/* STEP 2: SEND RECEIPT VIA WHATSAPP + NOTIFY ATELIER */}
-          <section className="border border-border bg-surface-elevated p-6 space-y-5">
+          <section className="border-t border-foreground pt-6 space-y-5">
             <div className="flex items-center gap-2.5 border-b border-border pb-4">
               <MessageCircle className="h-5 w-5 text-accent" />
-              <h2 className="font-serif text-2xl font-normal uppercase">
+              <h2 className="font-serif text-2xl font-normal ">
                 Step 2: Send Payment Receipt on WhatsApp
               </h2>
             </div>
@@ -223,7 +223,7 @@ export function OrderStatusContainer({ token }: { token: string }) {
                 href={order.whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 bg-primary px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary-foreground hover:opacity-90"
+                className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 bg-primary px-6 py-3 text-xs font-semibold tracking-[0.01em] text-primary-foreground hover:opacity-90"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span>Send Payment Receipt on WhatsApp</span>
@@ -232,7 +232,7 @@ export function OrderStatusContainer({ token }: { token: string }) {
 
             {canNotifyPayment && (
               <div className="border-t border-border pt-5 space-y-3">
-                <p className="text-xs font-semibold uppercase tracking-wider">
+                <p className="text-xs font-semibold tracking-wider">
                   Or Notify Our Concierge Directly Here:
                 </p>
                 <div className="flex flex-col gap-3 sm:flex-row">
@@ -267,8 +267,8 @@ export function OrderStatusContainer({ token }: { token: string }) {
 
         {/* RIGHT COLUMN: STATUS TIMELINE & ITEMS */}
         <div className="lg:col-span-5 space-y-8">
-          <section className="border border-border bg-surface p-6 space-y-4">
-            <h2 className="font-serif text-xl font-normal uppercase border-b border-border pb-3">
+          <section className="bg-surface p-6 space-y-4">
+            <h2 className="font-serif text-xl font-normal border-b border-border pb-3">
               Order Progress
             </h2>
             <OrderStatusTimeline
@@ -277,8 +277,8 @@ export function OrderStatusContainer({ token }: { token: string }) {
             />
           </section>
 
-          <section className="border border-border bg-surface p-6 space-y-4">
-            <h2 className="font-serif text-xl font-normal uppercase border-b border-border pb-3">
+          <section className="bg-surface p-6 space-y-4">
+            <h2 className="font-serif text-xl font-normal border-b border-border pb-3">
               Reserved Garments
             </h2>
             <ul className="divide-y divide-border text-xs">

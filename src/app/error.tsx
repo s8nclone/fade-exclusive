@@ -12,7 +12,7 @@ export default function ErrorBoundaryPage({
 }) {
   return (
     <div className="flex min-h-[60vh] flex-col items-center justify-center px-6 py-16 text-center">
-      <p className="text-xs font-semibold uppercase tracking-[0.26em] text-destructive">
+      <p className="text-xs font-semibold tracking-[0.01em] text-destructive">
         UNEXPECTED APPLICATION ERROR
       </p>
       <h1 className="mt-2 font-serif text-3xl font-normal uppercase">

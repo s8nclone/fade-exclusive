@@ -33,7 +33,7 @@ export function Price({
 
   return (
     <span className={cn("inline-flex flex-wrap items-baseline gap-2", className)}>
-      <span className={cn(textClasses, hasSale ? "text-accent font-semibold" : "text-obsidian-foreground", textClassName)}>
+      <span className={cn(textClasses, hasSale ? "text-accent font-semibold" : "text-foreground", textClassName)}>
         {formatMinorCurrency(amountMinor, currency)}
       </span>
       {hasSale && (

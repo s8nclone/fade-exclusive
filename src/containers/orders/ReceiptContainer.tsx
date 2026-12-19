@@ -47,7 +47,7 @@ export function ReceiptContainer({ token }: { token: string }) {
       <div className="no-print mb-6 flex items-center justify-between">
         <Link
           href="/shop"
-          className="text-xs font-semibold uppercase tracking-wider text-muted-foreground hover:text-foreground"
+          className="text-xs font-semibold tracking-wider text-muted-foreground hover:text-foreground"
         >
           ← Return to Storefront
         </Link>
@@ -74,7 +74,7 @@ export function ReceiptContainer({ token }: { token: string }) {
           </div>
 
           <div className="text-right">
-            <span className="inline-flex items-center gap-1.5 bg-success px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-success-foreground">
+            <span className="inline-flex items-center gap-1.5 bg-success px-3 py-1 text-[11px] font-semibold tracking-[0.01em] text-success-foreground">
               <ShieldCheck className="h-3.5 w-3.5" /> Official Payment Receipt
             </span>
             <p className="mt-3 font-mono text-lg font-bold">
@@ -88,14 +88,14 @@ export function ReceiptContainer({ token }: { token: string }) {
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-3 border-b border-border pb-6 text-xs">
           <div>
-            <p className="uppercase tracking-wider text-muted-foreground">
+            <p className="tracking-wider text-muted-foreground">
               Client
             </p>
             <p className="mt-1 font-semibold text-sm">{receipt.customerName}</p>
             <p className="text-muted-foreground">{receipt.customerEmail}</p>
           </div>
           <div>
-            <p className="uppercase tracking-wider text-muted-foreground">
+            <p className="tracking-wider text-muted-foreground">
               Order &amp; Reference
             </p>
             <p className="mt-1 font-mono font-semibold">{receipt.orderNumber}</p>
@@ -104,10 +104,10 @@ export function ReceiptContainer({ token }: { token: string }) {
             </p>
           </div>
           <div>
-            <p className="uppercase tracking-wider text-muted-foreground">
+            <p className="tracking-wider text-muted-foreground">
               Payment Classification
             </p>
-            <p className="mt-1 font-semibold uppercase">
+            <p className="mt-1 font-semibold ">
               {receipt.paymentKind} Payment ({receipt.paymentMethod})
             </p>
             {receipt.bankReference && (

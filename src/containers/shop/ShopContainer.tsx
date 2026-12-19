@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
-import { Search, SlidersHorizontal, Sparkles, Tag, X } from "lucide-react";
+import { Search, SlidersHorizontal, Tag, X } from "lucide-react";
 import { motion } from "motion/react";
 import { toast } from "sonner";
 import { useProductsInfinite } from "@/services/products/products.hooks";
@@ -15,8 +15,6 @@ import type { QuickAddPayload } from "@/components/molecules/ProductCard";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { EditorialReveal, LUXURY_EASE } from "@/components/motion/EditorialMotion";
-import { AtelierFabricCanvas } from "@/components/motion/AtelierFabricCanvas";
-import { AfricanHeritageBackdrop } from "@/components/motion/AfricanHeritageBackdrop";
 import { cn } from "@/lib/utils";
 
 export function ShopContainer() {
@@ -128,42 +126,31 @@ export function ShopContainer() {
 
   return (
     <div className="space-y-0">
-      {/* LIVELY EDITORIAL SHOP HERO WITH THREE.JS WOVEN FABRIC CANVAS */}
-      <section className="relative overflow-hidden bg-obsidian text-obsidian-foreground">
-        <AtelierFabricCanvas intensity={0.22} />
-        <AfricanHeritageBackdrop variant="rhythms-craft" tone="dark" />
-        <div className="relative z-10 mx-auto max-w-7xl px-4 py-14 sm:px-8 sm:py-20">
+      <section className="relative">
+        <div className="mx-auto max-w-[1440px] px-5 pb-10 pt-16 sm:px-10 sm:pb-14 sm:pt-24">
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.72, ease: LUXURY_EASE }}
-            className="max-w-3xl space-y-4"
+            transition={{ duration: 0.8, ease: LUXURY_EASE }}
           >
-            <div className="inline-flex items-center gap-2 rounded-lg border border-obsidian-foreground/20 bg-obsidian/70 px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.28em] text-accent">
-              <Sparkles className="h-3 w-3" />
-              <span>FADÉ EXCLUSIVES CATALOG • ABUJA, NIGERIA</span>
-            </div>
-            <h1 className="font-serif text-4xl font-light leading-[1.06] tracking-[-0.015em] sm:text-6xl">
-              The 2026 <span className="italic text-accent">Signature</span>{" "}
-              Collection
+            <p className="text-sm text-muted-foreground">Fadé Exclusives · Abuja</p>
+            <h1 className="mt-4 max-w-[14ch] text-5xl font-normal leading-[0.98] tracking-[-0.035em] sm:text-8xl">
+              The 2026 collection
             </h1>
-            <p className="max-w-2xl text-sm leading-relaxed text-obsidian-foreground/80 sm:text-base">
-              Explore ready-to-wear statement garments and made-to-order ceremonial
-              pieces crafted in-house at our Abuja, Nigeria Atelier.
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground">
+              Ready-to-wear and made-to-order. Cut in Abuja.
             </p>
-
             {activeCoupon && (
-              <div className="inline-flex items-center gap-2 rounded-lg border border-accent bg-obsidian/80 px-3.5 py-2 text-xs text-obsidian-foreground">
+              <div className="mt-6 inline-flex items-center gap-2 border border-border px-3.5 py-2 text-xs">
                 <Tag className="h-3.5 w-3.5 text-accent" />
                 <span>
-                  Active bag coupon:{" "}
-                  <strong className="font-mono text-accent">{activeCoupon}</strong>
+                  Active bag coupon: <strong className="text-accent">{activeCoupon}</strong>
                 </span>
                 <button
                   type="button"
                   onClick={() => setCouponCode(null)}
                   aria-label="Remove coupon"
-                  className="ml-1 rounded-lg p-0.5 text-obsidian-foreground/70 transition-colors hover:text-obsidian-foreground cursor-pointer"
+                  className="ml-1 cursor-pointer p-0.5 text-muted-foreground transition-colors hover:text-foreground"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -173,21 +160,18 @@ export function ShopContainer() {
         </div>
       </section>
 
-      {/* SOFT TONAL TRANSITION */}
-      <div className="section-fade-obsidian-to-bg h-14 w-full" aria-hidden="true" />
-
       <div className="mx-auto max-w-7xl px-4 pb-16 pt-4 sm:px-8 sm:pb-24">
         {/* FILTER & SEARCH BAR (ALL BUTTONS & CONTROLS UNIFIED ROUNDED-LG) */}
-        <EditorialReveal className="flex flex-col gap-4 rounded-lg border border-border bg-surface-elevated p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
+        <EditorialReveal className="flex flex-col gap-4 border-y border-border py-4 lg:flex-row lg:items-center lg:justify-between">
           {/* Category Pills */}
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => handleCategoryChange(undefined)}
               className={cn(
-                "min-h-[40px] cursor-pointer rounded-lg border px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] transition-all duration-200 active:scale-[0.98]",
+                "min-h-[40px] cursor-pointer rounded-lg border px-4 py-2 text-xs font-semibold tracking-[0.01em] transition-all duration-200 active:scale-[0.98]",
                 !category
-                  ? "border-primary bg-primary text-primary-foreground shadow-sm"
+                  ? "border-primary bg-primary text-primary-foreground"
                   : "border-border bg-background text-foreground hover:border-accent hover:text-accent",
               )}
             >
@@ -199,9 +183,9 @@ export function ShopContainer() {
                 type="button"
                 onClick={() => handleCategoryChange(cat.slug)}
                 className={cn(
-                  "min-h-[40px] cursor-pointer rounded-lg border px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] transition-all duration-200 active:scale-[0.98]",
+                  "min-h-[40px] cursor-pointer rounded-lg border px-4 py-2 text-xs font-semibold tracking-[0.01em] transition-all duration-200 active:scale-[0.98]",
                   category === cat.slug
-                    ? "border-primary bg-primary text-primary-foreground shadow-sm"
+                    ? "border-primary bg-primary text-primary-foreground"
                     : "border-border bg-background text-foreground hover:border-accent hover:text-accent",
                 )}
               >

@@ -46,16 +46,16 @@ const SelectTrigger = React.forwardRef<
 >(({ className, size = "default", children, ...props }, ref) => {
   const sizeClasses =
     size === "compact"
-      ? "min-h-[44px] px-3 py-1.5 text-xs font-semibold uppercase tracking-wider"
+      ? "min-h-[44px] py-1.5 text-sm font-medium"
       : size === "sm"
-        ? "min-h-[38px] px-3 py-1.5 text-xs font-medium"
-        : "min-h-[44px] px-3.5 py-2 text-sm";
+        ? "min-h-[38px] py-1.5 text-sm"
+        : "min-h-[52px] py-2 text-base";
 
   return (
     <SelectPrimitive.Trigger
       ref={ref}
       className={cn(
-        "flex w-full cursor-pointer items-center justify-between gap-2.5 rounded-lg border border-border bg-surface-elevated text-left text-foreground transition-colors hover:border-foreground/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring data-[popup-open]:border-accent data-[popup-open]:ring-1 data-[popup-open]:ring-accent disabled:cursor-not-allowed disabled:opacity-50",
+        "flex w-full cursor-pointer items-center justify-between gap-2.5 rounded-none border-0 border-b border-foreground/25 bg-transparent px-0 text-left text-foreground transition-colors duration-300 hover:border-foreground/60 focus-visible:outline-none focus-visible:border-foreground data-[popup-open]:border-foreground disabled:cursor-not-allowed disabled:opacity-50",
         sizeClasses,
         className,
       )}
@@ -121,13 +121,13 @@ const SelectContent = React.forwardRef<
       <SelectPrimitive.Popup
         ref={ref}
         className={cn(
-          "z-50 max-h-72 min-w-[var(--anchor-width)] overflow-y-auto border border-accent bg-surface-elevated p-1 text-foreground shadow-xl outline-none",
+          "z-50 max-h-72 min-w-[var(--anchor-width)] origin-top overflow-y-auto border border-border bg-background p-1.5 text-foreground shadow-[0_30px_70px_-24px_rgb(21_20_19/0.35)] outline-none",
           className,
         )}
         {...props}
       >
         <SelectScrollUpButton />
-        <SelectPrimitive.List className="divide-y divide-border/50">
+        <SelectPrimitive.List className="">
           {children}
         </SelectPrimitive.List>
         <SelectScrollDownButton />
@@ -144,7 +144,7 @@ const SelectLabel = React.forwardRef<
   <SelectPrimitive.GroupLabel
     ref={ref}
     className={cn(
-      "px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground",
+      "px-3 py-1.5 text-[10px] font-semibold tracking-[0.01em] text-muted-foreground",
       className,
     )}
     {...props}
@@ -159,7 +159,7 @@ const SelectItem = React.forwardRef<
   <SelectPrimitive.Item
     ref={ref}
     className={cn(
-      "relative flex w-full cursor-pointer select-none items-center justify-between gap-3 px-3.5 py-2.5 text-xs text-foreground outline-none transition-colors data-[highlighted]:bg-surface data-[selected]:bg-obsidian data-[selected]:font-semibold data-[selected]:text-obsidian-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      "relative flex w-full cursor-pointer select-none items-center justify-between gap-3 px-3.5 py-3 text-sm text-foreground outline-none transition-[background-color,padding] duration-300 data-[highlighted]:bg-surface data-[highlighted]:pl-5 data-[selected]:font-semibold data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
       className,
     )}
     {...props}

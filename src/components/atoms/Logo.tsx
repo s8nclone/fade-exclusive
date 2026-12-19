@@ -40,7 +40,7 @@ export function Logo({
           <span className="font-serif text-xl font-normal tracking-[0.08em]">
             FADÉ
           </span>
-          <span className="mt-0.5 font-sans text-[9px] font-medium tracking-[0.34em] uppercase opacity-80">
+          <span className="mt-0.5 font-sans text-[9px] font-medium tracking-[0.01em] opacity-80">
             EXCLUSIVES
           </span>
         </span>

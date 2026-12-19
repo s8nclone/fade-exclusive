@@ -246,7 +246,7 @@ export function FormRenderer({
             return (
               <label
                 key={opt}
-                className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 border border-border bg-surface-elevated px-3.5 py-2 text-xs"
+                className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 border-t border-foreground px-3.5 py-2 text-xs"
               >
                 <input
                   type="checkbox"
@@ -334,7 +334,7 @@ export function FormRenderer({
           <div className="flex flex-wrap items-center gap-3">
             <label
               htmlFor={fieldId}
-              className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 border border-border bg-surface px-4 py-2 text-xs font-medium uppercase tracking-wider text-foreground hover:bg-muted"
+              className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 border border-border bg-surface px-4 py-2 text-xs font-medium tracking-wider text-foreground hover:bg-muted"
             >
               <Upload className="h-4 w-4 text-accent" />
               <span>
@@ -405,7 +405,7 @@ export function FormRenderer({
             <div key={field.key} className={cn("flex flex-col", colSpan)}>
               <label
                 htmlFor={fieldId}
-                className="text-xs font-semibold uppercase tracking-[0.14em] text-foreground leading-snug"
+                className="text-xs font-semibold tracking-[0.01em] text-foreground leading-snug"
               >
                 {field.label}
                 {field.required && <span className="ml-1 text-accent">*</span>}
@@ -444,7 +444,7 @@ export function FormRenderer({
     const colSpanMap = computeBalancedColSpans(measurementFields);
 
     return (
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 items-stretch">
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-4 items-stretch">
         {measurementFields.map((field) => {
           const errList = fieldErrors[field.key];
           const errMsg = errList?.[0];
@@ -457,27 +457,27 @@ export function FormRenderer({
             <div
               key={field.key}
               className={cn(
-                "flex h-full flex-col justify-between border border-border bg-surface p-4",
+                "flex h-full flex-row items-center justify-between gap-3 bg-surface px-3.5 py-3 sm:flex-col sm:items-stretch sm:p-4",
                 colSpan,
               )}
             >
-              <div>
+              <div className="min-w-0 flex-1">
                 <label
                   htmlFor={fieldId}
-                  className="block text-xs font-semibold uppercase tracking-[0.14em] text-foreground leading-snug"
+                  className="block text-sm font-medium leading-snug text-foreground sm:text-xs sm:font-semibold"
                 >
                   {field.label}
                   {field.required && <span className="ml-1 text-accent">*</span>}
                 </label>
 
                 {field.helpText && (
-                  <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
+                  <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-muted-foreground sm:line-clamp-none sm:mt-1 sm:leading-relaxed">
                     {field.helpText}
                   </p>
                 )}
               </div>
 
-              <div className="mt-auto pt-3">
+              <div className="w-[176px] shrink-0 sm:mt-auto sm:w-auto sm:pt-3">
                 {renderControl(field, fieldId, errMsg)}
 
                 {errMsg && (
@@ -522,8 +522,10 @@ export function FormRenderer({
         {leadingFields.length > 0 && (
           <div className="space-y-4">
             <div className="border-b border-border pb-2">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-accent">
-                01 — Client &amp; Occasion Details
+              <p className="flex items-center gap-3 text-base font-medium sm:text-[11px] sm:font-semibold sm:text-accent">
+                <span className="tabular grid h-7 w-7 place-items-center rounded-full bg-foreground text-xs text-background sm:hidden">1</span>
+                <span className="sm:hidden">About you</span>
+                <span className="hidden sm:inline">01 — Client &amp; Occasion Details</span>
               </p>
             </div>
             {renderStandardFieldGrid(leadingFields)}
@@ -533,12 +535,14 @@ export function FormRenderer({
         {measurementFields.length > 0 && (
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2">
-              <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-accent">
-                <Ruler className="h-3.5 w-3.5" />
-                <span>02 — Body Proportions &amp; Measurements</span>
+              <p className="flex items-center gap-3 text-base font-medium sm:text-[11px] sm:font-semibold sm:text-accent">
+                <span className="tabular grid h-7 w-7 place-items-center rounded-full bg-foreground text-xs text-background sm:hidden">2</span>
+                <Ruler className="hidden h-3.5 w-3.5 sm:block" />
+                <span className="sm:hidden">Measurements</span>
+                <span className="hidden sm:inline">02 — Body Proportions &amp; Measurements</span>
               </p>
-              <span className="text-[11px] text-muted-foreground">
-                Select <strong>cm</strong> or <strong>in</strong> per measurement
+              <span className="w-full text-[11px] text-muted-foreground sm:w-auto">
+                cm or in, your choice
               </span>
             </div>
             {renderMeasurementCardGrid(measurementFields)}
@@ -548,8 +552,10 @@ export function FormRenderer({
         {trailingFields.length > 0 && (
           <div className="space-y-4">
             <div className="border-b border-border pb-2">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-accent">
-                03 — Styling Notes &amp; Reference Vault
+              <p className="flex items-center gap-3 text-base font-medium sm:text-[11px] sm:font-semibold sm:text-accent">
+                <span className="tabular grid h-7 w-7 place-items-center rounded-full bg-foreground text-xs text-background sm:hidden">3</span>
+                <span className="sm:hidden">Style notes</span>
+                <span className="hidden sm:inline">03 — Styling Notes &amp; Reference Vault</span>
               </p>
             </div>
             {renderStandardFieldGrid(trailingFields)}
@@ -557,7 +563,7 @@ export function FormRenderer({
         )}
 
         {!embedded && (
-          <div className="border-t border-border pt-4">
+          <div className="sticky bottom-0 z-20 -mx-4 border-t border-border bg-background/90 px-4 py-3 backdrop-blur-md sm:static sm:mx-0 sm:bg-transparent sm:px-0 sm:pt-4 sm:backdrop-blur-none">
             <Button
               type="submit"
               size="lg"

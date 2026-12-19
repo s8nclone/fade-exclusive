@@ -2,11 +2,10 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { Check, Eye, Heart, ShoppingBag } from "lucide-react";
+import { Check, Heart, ShoppingBag } from "lucide-react";
 import { Price } from "@/components/atoms/Price";
 import { StatusBadge } from "@/components/atoms/StatusBadge";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 
@@ -118,27 +117,27 @@ export function ProductCard({
     <article
       onMouseEnter={() => onPrefetch?.(slug)}
       onTouchStart={() => onPrefetch?.(slug)}
-      className={cn(
-        "group relative flex flex-col overflow-hidden rounded-lg border border-border bg-surface-elevated transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-md",
-        className,
-      )}
+      className={cn("group relative flex flex-col", className)}
     >
-      {/* IMAGE CONTAINER WITH STATUS BADGES & FAVORITE BUTTON */}
       <div className="relative aspect-[4/5] w-full overflow-hidden bg-surface">
-        <Link href={`/shop/${slug}`} className="block h-full w-full">
+        <Link
+          href={`/shop/${slug}`}
+          className="block h-full w-full"
+          aria-label={`View ${name}`}
+        >
           <img
             src={primaryImage.url}
             alt={primaryImage.altText}
             loading="lazy"
-            className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+            className="h-full w-full object-cover object-top transition-transform duration-[1400ms] ease-[var(--ease-silk)] group-hover:scale-[1.05]"
           />
         </Link>
 
-        <div className="pointer-events-none absolute left-3 top-3 flex flex-col items-start gap-1.5">
+        <div className="pointer-events-none absolute left-0 top-4 flex flex-col items-start gap-1.5">
           <StatusBadge status={availability} kind="availability" />
           {hasSale && (
             <Badge variant="accent">
-              {activeOfferLabel ? activeOfferLabel : "Privilege Offer"}
+              {activeOfferLabel ? activeOfferLabel : "Privilege offer"}
             </Badge>
           )}
         </div>
@@ -157,121 +156,103 @@ export function ProductCard({
                 : `Save ${name} to favorites`
             }
             aria-pressed={isFavorited}
-            className={cn(
-              "absolute right-3 top-3 z-10 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border transition-all duration-200 active:scale-95",
-              isFavorited
-                ? "border-accent bg-accent text-accent-foreground"
-                : "border-border bg-surface-elevated/95 text-foreground hover:border-accent hover:text-accent",
-            )}
+            className="absolute right-1 top-1 z-10 inline-flex h-11 w-11 cursor-pointer items-center justify-center text-foreground transition-transform duration-500 ease-[cubic-bezier(.2,1.6,.4,1)] hover:scale-110 active:scale-90"
           >
             <Heart
-              className={cn("h-4 w-4", isFavorited && "fill-current")}
+              className={cn("h-[18px] w-[18px]", isFavorited && "fill-current")}
+              strokeWidth={1.4}
             />
           </button>
         )}
-      </div>
 
-      {/* CARD BODY */}
-      <div className="flex flex-1 flex-col justify-between p-4">
-        <div>
-          <p className="text-[10px] font-medium uppercase tracking-[0.22em] text-muted-foreground">
-            {categoryName}
-          </p>
-          <Link
-            href={`/shop/${slug}`}
-            className="mt-1 block font-serif text-lg font-medium leading-snug text-foreground group-hover:text-accent"
-          >
-            {name}
-          </Link>
-        </div>
-
-        <div className="mt-3 space-y-3 border-t border-border/60 pt-3">
-          {/* Price & Lead Time */}
-          <div className="flex items-baseline justify-between gap-2">
-            <Price
-              amountMinor={effectivePriceMinor}
-              originalAmountMinor={originalPriceMinor}
-              currency={currency}
-            />
-            {type === "made_to_order" && leadTimeDays && (
-              <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
-                {leadTimeDays}d Atelier Lead
-              </span>
-            )}
-          </div>
-
-          {/* Inline Size Picker (when variants are present) */}
-          {variants.length > 0 && (
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="mr-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                Size:
-              </span>
-              {variants.map((v) => {
-                const isSelected = v.id === activeVariant?.id;
-                const isVarOut = v.availability === "out_of_stock";
-                return (
-                  <button
-                    key={v.id}
-                    type="button"
-                    disabled={isVarOut}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setSelectedVariantId(v.id);
-                    }}
-                    aria-label={`Select size ${v.label} for ${name}`}
-                    className={cn(
-                      "min-h-[26px] min-w-[28px] cursor-pointer rounded-lg border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider transition-colors",
-                      isVarOut &&
-                        "cursor-not-allowed line-through opacity-40",
-                      isSelected
-                        ? "border-primary bg-primary text-primary-foreground"
-                        : "border-border bg-surface text-foreground hover:border-accent",
-                    )}
-                  >
-                    {v.label}
-                  </button>
-                );
-              })}
-            </div>
-          )}
-
-          {/* Intentional Action Buttons: Quick Add to Bag + View Details */}
-          <div className="grid grid-cols-2 gap-2 pt-1">
-            {onQuickAdd ? (
-              <Button
-                type="button"
-                size="sm"
-                variant={justAdded ? "accent" : "default"}
-                disabled={isSoldOut}
-                onClick={handleQuickAddClick}
-                className="min-h-[38px] w-full gap-1.5 px-2.5 text-[10px]"
-              >
-                {justAdded ? (
-                  <>
-                    <Check className="h-3.5 w-3.5 shrink-0" />
-                    <span>Added ({activeVariant?.label ?? "M"})</span>
-                  </>
-                ) : (
-                  <>
-                    <ShoppingBag className="h-3.5 w-3.5 shrink-0" />
-                    <span>{isSoldOut ? "Sold Out" : "Add to Bag"}</span>
-                  </>
-                )}
-              </Button>
-            ) : null}
-
-            <Link
-              href={`/shop/${slug}`}
+        {onQuickAdd && (
+          <div className="absolute inset-x-0 bottom-0 translate-y-full transition-transform duration-700 ease-[var(--ease-silk)] group-focus-within:translate-y-0 group-hover:translate-y-0 [@media(hover:none)]:translate-y-0">
+            <button
+              type="button"
+              disabled={isSoldOut}
+              onClick={handleQuickAddClick}
               className={cn(
-                "inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border border-foreground/35 bg-surface px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-foreground transition-all duration-200 hover:border-accent hover:bg-accent hover:text-accent-foreground active:scale-[0.98]",
-                !onQuickAdd && "col-span-2",
+                "flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 text-xs font-medium tracking-[0.02em] transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-50",
+                justAdded
+                  ? "bg-accent text-accent-foreground"
+                  : "bg-foreground text-background hover:bg-accent",
               )}
             >
-              <Eye className="h-3.5 w-3.5 shrink-0" />
-              <span>View Details</span>
+              {justAdded ? (
+                <>
+                  <Check className="h-4 w-4 shrink-0" strokeWidth={1.6} />
+                  <span>Added · {activeVariant?.label ?? "Standard"}</span>
+                </>
+              ) : (
+                <>
+                  <ShoppingBag className="h-4 w-4 shrink-0" strokeWidth={1.4} />
+                  <span>{isSoldOut ? "Sold out" : "Add to bag"}</span>
+                </>
+              )}
+            </button>
+          </div>
+        )}
+      </div>
+
+      <div className="flex flex-1 flex-col gap-2 pt-3 sm:gap-3 sm:pt-4">
+        <div className="flex flex-col items-start gap-1 sm:flex-row sm:justify-between sm:gap-4">
+          <div className="min-w-0">
+            <p className="truncate text-[10px] font-medium tracking-[0.01em] text-muted-foreground">
+              {categoryName}
+            </p>
+            <Link
+              href={`/shop/${slug}`}
+              className="link-draw mt-1.5 inline text-[13px] font-medium leading-snug text-foreground sm:text-[15px]"
+            >
+              {name}
             </Link>
           </div>
+          <Price
+            amountMinor={effectivePriceMinor}
+            originalAmountMinor={originalPriceMinor}
+            currency={currency}
+            size="sm"
+            className="shrink-0 flex-col items-start gap-0.5 tabular sm:items-end sm:pt-4"
+          />
         </div>
+
+        {type === "made_to_order" && leadTimeDays && (
+          <p className="text-[11px] text-muted-foreground">
+            Made to order · {leadTimeDays} days
+          </p>
+        )}
+
+        {variants.length > 0 && (
+          <fieldset className="flex flex-wrap items-center gap-1.5">
+            <legend className="sr-only">Size for {name}</legend>
+            {variants.map((v) => {
+              const isSelected = v.id === activeVariant?.id;
+              const isVarOut = v.availability === "out_of_stock";
+              return (
+                <button
+                  key={v.id}
+                  type="button"
+                  disabled={isVarOut}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setSelectedVariantId(v.id);
+                  }}
+                  aria-pressed={isSelected}
+                  aria-label={`Select size ${v.label} for ${name}`}
+                  className={cn(
+                    "min-h-8 min-w-8 cursor-pointer rounded-full border px-2.5 text-[11px] transition-[background-color,color,border-color,transform] duration-300 active:scale-95",
+                    isVarOut && "cursor-not-allowed line-through opacity-40",
+                    isSelected
+                      ? "border-foreground bg-foreground text-background"
+                      : "border-border text-foreground hover:border-foreground",
+                  )}
+                >
+                  {v.label.replace(/\s*\(.*\)$/, "").replace(/^Size\s+/i, "")}
+                </button>
+              );
+            })}
+          </fieldset>
+        )}
       </div>
     </article>
   );
@@ -279,21 +260,12 @@ export function ProductCard({
 
 export function ProductCardSkeleton({ className }: { className?: string }) {
   return (
-    <div
-      className={cn(
-        "flex flex-col overflow-hidden rounded-lg border border-border bg-surface-elevated",
-        className,
-      )}
-    >
+    <div className={cn("flex flex-col", className)}>
       <Skeleton className="aspect-[4/5] w-full" />
-      <div className="p-4 space-y-2.5">
+      <div className="space-y-2.5 pt-4">
         <Skeleton className="h-3 w-24" />
         <Skeleton className="h-5 w-4/5" />
-        <Skeleton className="h-4 w-32 mt-3" />
-        <div className="grid grid-cols-2 gap-2 pt-2">
-          <Skeleton className="h-9 w-full" />
-          <Skeleton className="h-9 w-full" />
-        </div>
+        <Skeleton className="h-4 w-20" />
       </div>
     </div>
   );

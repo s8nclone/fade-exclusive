@@ -6,6 +6,9 @@ interface UiStoreState {
   isMobileMenuOpen: boolean;
   isShopFilterOpen: boolean;
   dismissedBannerKeys: string[];
+  bagToast: { id: number; label: string } | null;
+  announceBagAdd: (label: string) => void;
+  clearBagToast: () => void;
   setCartDrawerOpen: (open: boolean) => void;
   setMobileMenuOpen: (open: boolean) => void;
   setShopFilterOpen: (open: boolean) => void;
@@ -19,6 +22,9 @@ export const useUiStore = create<UiStoreState>()(
       isMobileMenuOpen: false,
       isShopFilterOpen: false,
       dismissedBannerKeys: [],
+      bagToast: null,
+      announceBagAdd: (label) => set({ bagToast: { id: Date.now(), label } }),
+      clearBagToast: () => set({ bagToast: null }),
       setCartDrawerOpen: (open) => set({ isCartDrawerOpen: open }),
       setMobileMenuOpen: (open) => set({ isMobileMenuOpen: open }),
       setShopFilterOpen: (open) => set({ isShopFilterOpen: open }),

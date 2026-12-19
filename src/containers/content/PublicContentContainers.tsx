@@ -27,10 +27,10 @@ export function PressContainer() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-8 sm:py-16">
       <div className="border-b border-border pb-8">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-accent">
+        <p className="text-[10px] font-semibold tracking-[0.01em] text-accent">
           CULTURAL RECOGNITION
         </p>
-        <h1 className="mt-2 font-serif text-4xl font-normal uppercase sm:text-5xl">
+        <h1 className="mt-2 font-serif text-4xl font-normal sm:text-5xl">
           Press &amp; Editorial Archive
         </h1>
         <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
@@ -82,10 +82,10 @@ export function ContentPageContainer({ slug }: { slug: string }) {
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-8 sm:py-16">
       <div className="border-b border-border pb-8">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-accent">
+        <p className="text-[10px] font-semibold tracking-[0.01em] text-accent">
           FADÉ EXCLUSIVES ATELIER
         </p>
-        <h1 className="mt-2 font-serif text-4xl font-normal uppercase sm:text-5xl">
+        <h1 className="mt-2 font-serif text-4xl font-normal sm:text-5xl">
           {page.title}
         </h1>
         {page.subtitle && (
@@ -190,10 +190,10 @@ export function SizeGuidePageContainer() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-8 sm:py-16 space-y-10">
       <div className="border-b border-border pb-8">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-accent">
+        <p className="text-[10px] font-semibold tracking-[0.01em] text-accent">
           ARCHITECTURAL PROPORTIONS
         </p>
-        <h1 className="mt-2 font-serif text-4xl font-normal uppercase sm:text-5xl">
+        <h1 className="mt-2 font-serif text-4xl font-normal sm:text-5xl">
           Size &amp; Fit Guide
         </h1>
         <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
@@ -205,19 +205,19 @@ export function SizeGuidePageContainer() {
 
       <DataTable columns={SIZE_GUIDE_COLUMNS} data={SIZE_GUIDE_ROWS} />
 
-      <div className="flex flex-wrap items-center justify-between gap-6 border border-border bg-obsidian p-8 text-obsidian-foreground">
+      <div className="flex flex-wrap items-center justify-between gap-6 bg-surface p-8 text-foreground">
         <div>
-          <h2 className="font-serif text-2xl font-normal uppercase">
+          <h2 className="font-serif text-2xl font-normal ">
             Prefer Bespoke Measurements?
           </h2>
-          <p className="mt-1 text-xs text-obsidian-foreground/80">
+          <p className="mt-1 text-xs text-muted-foreground">
             Submit your individual chest, shoulder, sleeve, and height
             measurements for a custom-cut garment.
           </p>
         </div>
         <Link
           href="/custom-fit"
-          className="inline-flex min-h-[44px] items-center justify-center bg-accent px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-accent-foreground"
+          className="inline-flex min-h-[44px] items-center justify-center bg-accent px-6 py-2.5 text-xs font-semibold tracking-[0.01em] text-accent-foreground"
         >
           Open Custom Fit Form
         </Link>
@@ -265,12 +265,12 @@ export function CartPageContainer() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-8">
-      <h1 className="border-b border-border pb-6 font-serif text-3xl font-normal uppercase sm:text-4xl">
+      <h1 className="border-b border-border pb-6 font-serif text-3xl font-normal sm:text-4xl">
         Your Shopping Bag
       </h1>
 
       <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-12">
-        <div className="divide-y divide-border border border-border bg-surface-elevated p-6 lg:col-span-8">
+        <div className="divide-y divide-border border-t border-foreground pt-6 lg:col-span-8">
           {(preview?.lines ?? []).map((line) => {
             const isExpanded = expandedVariantIds.includes(line.variantId);
             const variantChoices = line.variants ?? [];
@@ -290,7 +290,7 @@ export function CartPageContainer() {
                     )}
                     <div className="space-y-1">
                       {line.categoryName && (
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                        <p className="text-[10px] font-semibold tracking-[0.01em] text-muted-foreground">
                           {line.categoryName}
                         </p>
                       )}
@@ -321,7 +321,7 @@ export function CartPageContainer() {
                         <button
                           type="button"
                           onClick={() => toggleDetails(line.variantId)}
-                          className="inline-flex cursor-pointer items-center gap-1 font-semibold uppercase tracking-[0.14em] text-foreground hover:text-accent"
+                          className="inline-flex cursor-pointer items-center gap-1 font-semibold tracking-[0.01em] text-foreground hover:text-accent"
                         >
                           {isExpanded ? (
                             <>
@@ -338,7 +338,7 @@ export function CartPageContainer() {
 
                         <Link
                           href={`/shop/${line.productSlug}`}
-                          className="inline-flex items-center gap-1 font-semibold uppercase tracking-[0.14em] text-accent underline underline-offset-4 hover:text-foreground"
+                          className="inline-flex items-center gap-1 font-semibold tracking-[0.01em] text-accent underline underline-offset-4 hover:text-foreground"
                         >
                           <Eye className="h-3.5 w-3.5" />
                           <span>View Product Page</span>
@@ -396,7 +396,7 @@ export function CartPageContainer() {
                 </div>
 
                 {isExpanded && (
-                  <div className="border border-border bg-surface p-4 text-xs space-y-2">
+                  <div className="bg-surface p-4 text-xs space-y-2">
                     {line.description && (
                       <p className="leading-relaxed text-foreground/90">
                         {line.description}
@@ -404,7 +404,7 @@ export function CartPageContainer() {
                     )}
                     {line.fabricNotes && (
                       <p className="text-[11px] text-muted-foreground">
-                        <strong className="uppercase tracking-wider text-foreground">
+                        <strong className="tracking-wider text-foreground">
                           Fabric &amp; Provenance:{" "}
                         </strong>
                         {line.fabricNotes}
@@ -412,7 +412,7 @@ export function CartPageContainer() {
                     )}
                     {line.fitNotes && (
                       <p className="text-[11px] text-muted-foreground">
-                        <strong className="uppercase tracking-wider text-foreground">
+                        <strong className="tracking-wider text-foreground">
                           Silhouette &amp; Fit:{" "}
                         </strong>
                         {line.fitNotes}
@@ -426,8 +426,8 @@ export function CartPageContainer() {
         </div>
 
         <div className="lg:col-span-4">
-          <div className="space-y-4 border border-border bg-surface p-6">
-            <h2 className="border-b border-border pb-3 font-serif text-xl uppercase">
+          <div className="space-y-4 bg-surface p-6">
+            <h2 className="border-b border-border pb-3 font-serif text-xl ">
               Bag Summary
             </h2>
             {preview && (
@@ -452,7 +452,7 @@ export function CartPageContainer() {
             )}
             <Link
               href="/checkout"
-              className="flex min-h-[48px] w-full items-center justify-center bg-primary px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary-foreground hover:opacity-90"
+              className="flex min-h-[48px] w-full items-center justify-center bg-primary px-6 py-3 text-xs font-semibold tracking-[0.01em] text-primary-foreground hover:opacity-90"
             >
               Proceed to Guest Checkout
             </Link>

@@ -12,7 +12,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
     "",
     "/shop",
-    "/collections",
     "/custom-fit",
     "/about",
     "/press",
@@ -35,14 +34,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     }));
 
-  const collectionRoutes: MetadataRoute.Sitemap = store.collections
-    .filter((c) => c.status === "published")
-    .map((c) => ({
-      url: `${base}/collections/${c.slug}`,
-      lastModified: new Date(c.updatedAt),
-      changeFrequency: "weekly",
-      priority: 0.85,
-    }));
-
-  return [...staticRoutes, ...productRoutes, ...collectionRoutes];
+  return [...staticRoutes, ...productRoutes];
 }
